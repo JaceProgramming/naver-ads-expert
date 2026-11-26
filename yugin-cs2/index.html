@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YUGIN — CS2 Player</title>
+<meta name="description" content="Yugin's personal Counter-Strike 2 player profile: stats, highlights, settings and journey.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <a href="#top" class="logo"><span class="logo-mark"></span>YUGIN<span class="dim">.gg</span></a>
+  <input type="checkbox" id="menu" class="menu-toggle" aria-label="Open menu">
+  <label for="menu" class="burger"><span></span><span></span><span></span></label>
+  <nav class="links">
+    <a href="#stats">Stats</a>
+    <a href="#clips">Highlights</a>
+    <a href="#maps">Maps</a>
+    <a href="#gear">Setup</a>
+    <a href="#journey">Journey</a>
+    <a href="#contact" class="btn btn-sm">Add me</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="scan"></div>
+
+  <div class="hero-inner">
+    <p class="status"><span class="pulse"></span> ONLINE · QUEUEING PREMIER</p>
+    <h1 class="glitch" data-text="YUGIN">YUGIN</h1>
+    <p class="tagline">Entry fragger. First in, last to tilt.</p>
+
+    <ul class="chips">
+      <li><span>ROLE</span>Entry / Rifler</li>
+      <li><span>RATING</span>18,420</li>
+      <li><span>FACEIT</span>LVL 9</li>
+      <li><span>REGION</span>KR · ASIA</li>
+    </ul>
+
+    <div class="cta">
+      <a href="#clips" class="btn">Watch highlights</a>
+      <a href="#contact" class="btn btn-ghost">Steam profile ↗</a>
+    </div>
+  </div>
+
+  <!-- animated crosshair -->
+  <div class="crosshair" aria-hidden="true">
+    <i class="ch t"></i><i class="ch r"></i><i class="ch b"></i><i class="ch l"></i>
+    <i class="dot"></i>
+    <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="70"/></svg>
+  </div>
+
+  <a href="#stats" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-label="Recent matches">
+  <div class="track">
+    <span class="w">W 13–9 · MIRAGE · 27K</span>
+    <span class="w">W 13–11 · INFERNO · 22K</span>
+    <span class="l">L 10–13 · NUKE · 19K</span>
+    <span class="w">W 13–4 · ANCIENT · 24K · ACE</span>
+    <span class="w">W 16–14 · ANUBIS · 31K</span>
+    <span class="l">L 8–13 · DUST II · 14K</span>
+    <span class="w">W 13–9 · MIRAGE · 27K</span>
+    <span class="w">W 13–11 · INFERNO · 22K</span>
+    <span class="l">L 10–13 · NUKE · 19K</span>
+    <span class="w">W 13–4 · ANCIENT · 24K · ACE</span>
+    <span class="w">W 16–14 · ANUBIS · 31K</span>
+    <span class="l">L 8–13 · DUST II · 14K</span>
+  </div>
+</div>
+
+<!-- ============ STATS ============ -->
+<section id="stats" class="section">
+  <header class="sec-head reveal">
+    <p class="kicker">01 // PERFORMANCE</p>
+    <h2>Last 100 matches</h2>
+  </header>
+
+  <div class="stat-grid">
+    <article class="stat reveal">
+      <p class="label">K/D RATIO</p>
+      <p class="num">1.31</p>
+      <div class="bar"><i style="--w:72%"></i></div>
+      <p class="sub">▲ 0.08 vs last month</p>
+    </article>
+    <article class="stat reveal">
+      <p class="label">ADR</p>
+      <p class="num"><span class="count" style="--n:88"></span></p>
+      <div class="bar"><i style="--w:80%"></i></div>
+      <p class="sub">Damage per round</p>
+    </article>
+    <article class="stat reveal">
+      <p class="label">HEADSHOT %</p>
+      <p class="num"><span class="count" style="--n:54"></span>%</p>
+      <div class="bar"><i style="--w:54%"></i></div>
+      <p class="sub">Top 8% of region</p>
+    </article>
+    <article class="stat reveal">
+      <p class="label">WIN RATE</p>
+      <p class="num"><span class="count" style="--n:58"></span>%</p>
+      <div class="bar"><i style="--w:58%"></i></div>
+      <p class="sub">58 W · 42 L</p>
+    </article>
+    <article class="stat stat-wide reveal">
+      <p class="label">OPENING DUELS</p>
+      <div class="ring" style="--p:63"><span>63%</span></div>
+      <p class="sub">Wins the first fight of the round 63% of the time. That's the entry job.</p>
+    </article>
+    <article class="stat stat-wide reveal">
+      <p class="label">WEAPON SPLIT</p>
+      <ul class="weapons">
+        <li><span>AK-47</span><div class="bar"><i style="--w:46%"></i></div><b>46%</b></li>
+        <li><span>M4A1-S</span><div class="bar"><i style="--w:24%"></i></div><b>24%</b></li>
+        <li><span>AWP</span><div class="bar"><i style="--w:12%"></i></div><b>12%</b></li>
+        <li><span>Deagle</span><div class="bar"><i style="--w:9%"></i></div><b>9%</b></li>
+        <li><span>Other</span><div class="bar"><i style="--w:9%"></i></div><b>9%</b></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ============ HIGHLIGHTS ============ -->
+<section id="clips" class="section">
+  <header class="sec-head reveal">
+    <p class="kicker">02 // HIGHLIGHTS</p>
+    <h2>Rounds worth replaying</h2>
+  </header>
+
+  <div class="clips">
+    <a href="#" class="clip clip-feature reveal" style="--hue:18">
+      <div class="thumb"><span class="play"></span><span class="tag">ACE</span><span class="time">0:42</span></div>
+      <div class="meta"><h3>1v5 retake on B site</h3><p>ANCIENT · AK-47 · 2026-10</p></div>
+    </a>
+    <a href="#" class="clip reveal" style="--hue:190">
+      <div class="thumb"><span class="play"></span><span class="tag">CLUTCH</span><span class="time">0:28</span></div>
+      <div class="meta"><h3>1v3 post-plant</h3><p>MIRAGE · M4A1-S</p></div>
+    </a>
+    <a href="#" class="clip reveal" style="--hue:280">
+      <div class="thumb"><span class="play"></span><span class="tag">4K</span><span class="time">0:19</span></div>
+      <div class="meta"><h3>Banana entry</h3><p>INFERNO · AK-47</p></div>
+    </a>
+    <a href="#" class="clip reveal" style="--hue:140">
+      <div class="thumb"><span class="play"></span><span class="tag">NOSCOPE</span><span class="time">0:11</span></div>
+      <div class="meta"><h3>Mid-air flick</h3><p>DUST II · AWP</p></div>
+    </a>
+    <a href="#" class="clip reveal" style="--hue:45">
+      <div class="thumb"><span class="play"></span><span class="tag">FUNNY</span><span class="time">0:35</span></div>
+      <div class="meta"><h3>Knife the planter</h3><p>NUKE · KNIFE</p></div>
+    </a>
+  </div>
+</section>
+
+<!-- ============ MAPS (CSS-only tabs) ============ -->
+<section id="maps" class="section">
+  <header class="sec-head reveal">
+    <p class="kicker">03 // MAP POOL</p>
+    <h2>Where Yugin wins</h2>
+  </header>
+
+  <div class="maps reveal">
+    <input type="radio" name="map" id="m1" checked>
+    <input type="radio" name="map" id="m2">
+    <input type="radio" name="map" id="m3">
+    <input type="radio" name="map" id="m4">
+    <input type="radio" name="map" id="m5">
+
+    <div class="map-tabs">
+      <label for="m1">Mirage</label>
+      <label for="m2">Inferno</label>
+      <label for="m3">Ancient</label>
+      <label for="m4">Anubis</label>
+      <label for="m5">Nuke</label>
+    </div>
+
+    <div class="map-panels">
+      <article class="map-panel p1" style="--hue:30">
+        <div class="map-art"><span>MIRAGE</span></div>
+        <div class="map-info">
+          <p class="badge best">★ BEST MAP</p>
+          <dl>
+            <div><dt>Win rate</dt><dd>66%</dd></div>
+            <div><dt>Matches</dt><dd>34</dd></div>
+            <div><dt>K/D</dt><dd>1.42</dd></div>
+            <div><dt>Best side</dt><dd>T</dd></div>
+          </dl>
+          <p class="note">"Fast A through palace and ramp. My utility timing is cleanest here."</p>
+        </div>
+      </article>
+      <article class="map-panel p2" style="--hue:0">
+        <div class="map-art"><span>INFERNO</span></div>
+        <div class="map-info">
+          <p class="badge">COMFORT</p>
+          <dl>
+            <div><dt>Win rate</dt><dd>59%</dd></div>
+            <div><dt>Matches</dt><dd>22</dd></div>
+            <div><dt>K/D</dt><dd>1.28</dd></div>
+            <div><dt>Best side</dt><dd>CT</dd></div>
+          </dl>
+          <p class="note">"Holding banana feels like home."</p>
+        </div>
+      </article>
+      <article class="map-panel p3" style="--hue:120">
+        <div class="map-art"><span>ANCIENT</span></div>
+        <div class="map-info">
+          <p class="badge">RISING</p>
+          <dl>
+            <div><dt>Win rate</dt><dd>61%</dd></div>
+            <div><dt>Matches</dt><dd>18</dd></div>
+            <div><dt>K/D</dt><dd>1.35</dd></div>
+            <div><dt>Best side</dt><dd>CT</dd></div>
+          </dl>
+          <p class="note">"Got my ace here. Mid control decides everything."</p>
+        </div>
+      </article>
+      <article class="map-panel p4" style="--hue:45">
+        <div class="map-art"><span>ANUBIS</span></div>
+        <div class="map-info">
+          <p class="badge">SOLID</p>
+          <dl>
+            <div><dt>Win rate</dt><dd>54%</dd></div>
+            <div><dt>Matches</dt><dd>13</dd></div>
+            <div><dt>K/D</dt><dd>1.19</dd></div>
+            <div><dt>Best side</dt><dd>T</dd></div>
+          </dl>
+          <p class="note">"Still learning the water rotates."</p>
+        </div>
+      </article>
+      <article class="map-panel p5" style="--hue:200">
+        <div class="map-art"><span>NUKE</span></div>
+        <div class="map-info">
+          <p class="badge weak">PERMABAN</p>
+          <dl>
+            <div><dt>Win rate</dt><dd>38%</dd></div>
+            <div><dt>Matches</dt><dd>13</dd></div>
+            <div><dt>K/D</dt><dd>0.97</dd></div>
+            <div><dt>Best side</dt><dd>CT</dd></div>
+          </dl>
+          <p class="note">"Vertical maps and me don't get along. Yet."</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GEAR & SETTINGS ============ -->
+<section id="gear" class="section">
+  <header class="sec-head reveal">
+    <p class="kicker">04 // SETUP</p>
+    <h2>Gear &amp; settings</h2>
+  </header>
+
+  <div class="gear-grid">
+    <div class="gear-list reveal">
+      <div class="gear"><span class="ico">◎</span><div><p class="label">MOUSE</p><p>Lightweight wireless, 58 g</p></div></div>
+      <div class="gear"><span class="ico">▦</span><div><p class="label">KEYBOARD</p><p>60% hall-effect, rapid trigger</p></div></div>
+      <div class="gear"><span class="ico">◐</span><div><p class="label">HEADSET</p><p>Closed-back, wired</p></div></div>
+      <div class="gear"><span class="ico">▭</span><div><p class="label">MONITOR</p><p>24.5" · 360 Hz</p></div></div>
+      <div class="gear"><span class="ico">▬</span><div><p class="label">MOUSEPAD</p><p>Control cloth, XL</p></div></div>
+    </div>
+
+    <div class="settings reveal">
+      <div class="set-row"><span>DPI</span><b>800</b></div>
+      <div class="set-row"><span>Sensitivity</span><b>1.05</b></div>
+      <div class="set-row"><span>eDPI</span><b>840</b></div>
+      <div class="set-row"><span>Resolution</span><b>1280×960 · 4:3 stretched</b></div>
+      <div class="set-row"><span>Refresh</span><b>360 Hz</b></div>
+
+      <div class="xhair-card">
+        <div class="xhair-preview"><i class="x1"></i><i class="x2"></i><i class="x3"></i><i class="x4"></i></div>
+        <div class="xhair-code">
+          <p class="label">CROSSHAIR CODE</p>
+          <code>CSGO-YUGIN-XHAIR-0000-PLACE</code>
+          <button type="button" class="btn btn-sm copy"><span class="c1">Copy</span><span class="c2">Copied ✓</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<section id="journey" class="section">
+  <header class="sec-head reveal">
+    <p class="kicker">05 // JOURNEY</p>
+    <h2>From silver to here</h2>
+  </header>
+
+  <ol class="timeline">
+    <li class="reveal"><time>2021</time><h3>First match</h3><p>Bought the game for a friend's birthday party. Went 3–17.</p></li>
+    <li class="reveal"><time>2022</time><h3>Gold Nova → MG</h3><p>Started practicing aim maps every night and learning smokes.</p></li>
+    <li class="reveal"><time>2023</time><h3>First 5-stack</h3><p>Joined a team with school friends. Picked up the entry role.</p></li>
+    <li class="reveal"><time>2024</time><h3>FACEIT Level 7</h3><p>First local online cup. Out in the quarter-finals, 14–16.</p></li>
+    <li class="reveal now"><time>2026</time><h3>15K+ Premier · LVL 9</h3><p>Grinding for level 10 and a spot on a ranked team.</p></li>
+  </ol>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="section contact reveal">
+  <p class="kicker">06 // CONNECT</p>
+  <h2>Need a fifth?</h2>
+  <p class="lead">Add Yugin on Steam or drop a message on Discord.</p>
+  <div class="socials">
+    <a href="#" class="social"><span>STEAM</span><b>yugin</b></a>
+    <a href="#" class="social"><span>FACEIT</span><b>yugin</b></a>
+    <a href="#" class="social"><span>DISCORD</span><b>yugin#0000</b></a>
+    <a href="#" class="social"><span>YOUTUBE</span><b>@yugin</b></a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>© 2026 YUGIN · Fan-made player page. Not affiliated with Valve.</p>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+</body>
+</html>
