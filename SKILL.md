@@ -224,7 +224,7 @@ node "$S" "환불" --json                       # 기계 판독용 (객체 하�
 
 ```
 scripts/
-  search.mjs            도움말 1182건 + 공지 311건 랭킹 검색 (의존성 0, Node 18+)
+  search.mjs            도움말 1182건 + 공지 311건 랭킹 검색 (의존성 0, Node 18+) — 순위 부품은 core.mjs
 references/
   UPDATES.md            공지 중 도움말을 뒤집거나 도움말에 아직 없는 것 — ⚠ 표의 원본
   REMOVED.md            목록에서 사라진 도움말 34건 — 사라짐 확인 날짜 · 대체 문서

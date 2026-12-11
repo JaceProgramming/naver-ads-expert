@@ -43,6 +43,7 @@ SKILL.md                  스킬 본문 — 상품 지도, 절대 규칙, 워크
 .claude-plugin/           Claude Code 플러그인 매니페스트 (이 저장소 = 마켓플레이스)
 scripts/
   search.mjs              도움말 1182건 + 공지 311건 랭킹 검색 (의존성 0, Node 18+)
+  core.mjs                순위를 매기는 부품 — search.mjs 가 쓴다. naver-doc-fetchers 의 바이트 동일 사본
 references/
   UPDATES.md              공지 중 도움말을 뒤집거나 도움말에 아직 없는 것 — ⚠ 표의 원본
   REMOVED.md              목록에서 사라진 도움말 34건 — 사라짐 확인 날짜와 대체 문서
@@ -121,7 +122,7 @@ claude plugin install naver-ads-expert@naver-ads-expert
 목록에 안 뜨면 `/reload-plugins` 또는 세션 재시작.
 
 **업데이트** — 이미 설치했다면 `/plugin` 에서 마켓플레이스를 갱신하고 `naver-ads-expert` 를 업데이트한다
-(터미널: `claude plugin marketplace update naver-ads-expert`). 버전이 1.2.2 이면 이 문서의 내용이다.
+(터미널: `claude plugin marketplace update naver-ads-expert`). 버전이 1.2.3 이면 이 문서의 내용이다.
 
 설치하면 네이버 광고 관련 질문에서 **자동으로 활성화**된다.
 `/naver-ads-expert` 로 직접 부를 수도 있다.
@@ -290,6 +291,8 @@ npm run check             # 재수집 없이 대조만
 
 ## 변경 기록
 
+- **1.2.3 (2026-12-12)** — 순위를 매기는 코드를 `scripts/core.mjs` 로 떼어 냈다. **검색 결과는 그대로다** — 질문 140개와 나머지 옵션, 모두 327가지 실행의 출력이 바이트까지 같다.
+  `UPDATES.md` 항목마다 기계가 읽는 시행 기간 줄을 넣고 `check-skill.mjs` 가 확인한다.
 - **1.2.2 (2026-12-12)** — 파워컨텐츠 소재 복사: 도움말끼리 엇갈리는 `faq-0600`(불가)에 ⚠ 를 붙였다 — 뒤에 고친 `faq-1570` · `faq-0413` 은 된다고 한다.
 - **1.2.1 (2026-12-12)** — 사라진 도움말의 대체 문서 바로잡기: `faq-1491`(디스플레이 미노출) → `faq-0917` 디스플레이 공통 점검표,
   `faq-1399`(통합 검색) → `faq-1696` · `faq-1932`. 둘 다 「대체 문서 없음」으로 적혀 있었다. SKILL.md 미노출 워크플로에 `faq-0917` 추가.

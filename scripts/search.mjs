@@ -13,6 +13,7 @@
  *   references/REMOVED.md               목록에서 사라진 FAQ — --show 로 옛 번호를 물으면 「지금은 없다 · 대신 볼 문서」
  *
  * 의존성 없음, Node 18+. 어느 디렉터리에서 실행해도 된다.
+ * 순위를 매기는 코드는 core.mjs 에 있다 — 여기는 파일을 읽고 출력하는 일만 한다.
  *
  *   node scripts/search.mjs "파워링크 노출 순위"
  *   node scripts/search.mjs "입찰" --cat "쇼핑검색"            카테고리 안에서만
@@ -28,6 +29,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { faqDoc, faqId, koreaDate, narrowAds, noticeDoc, parseRemoved, parseUpdates, searchAds, snippet } from './core.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REF = path.resolve(HERE, '..', 'references');
@@ -86,99 +88,21 @@ if (!query && !opt.cat && !opt.tree && !opt.show && !opt.notices && !opt.since) 
 }
 
 // ── 로딩 ─────────────────────────────────────────────────────────────────────
-/** front matter 값은 수집기가 JSON 으로 쓴다 (문자열·배열은 JSON, 숫자·불리언은 그대로). */
-function parseDoc(src) {
-  const m = /^---\n([\s\S]*?)\n---\n?/.exec(src);
-  const fm = {};
-  if (m) {
-    for (const line of m[1].split('\n')) {
-      const kv = /^([a-z_]+): (.*)$/.exec(line);
-      if (!kv) continue;
-      const raw = kv[2].trim();
-      try {
-        fm[kv[1]] = /^["[\d]|^(true|false)$/.test(raw) ? JSON.parse(raw) : raw;
-      } catch {
-        fm[kv[1]] = raw;
-      }
-    }
-  }
-  return { fm, body: m ? src.slice(m[0].length) : src };
+async function loadDir(dir, re, make) {
+  const files = await readdir(dir).catch(() => []);
+  return Promise.all(files.filter((f) => re.test(f)).sort().map(async (f) => make(f, await readFile(path.join(dir, f), 'utf8'))));
 }
-
-async function loadDir(dir, re) {
-  let files;
-  try {
-    files = (await readdir(dir)).filter((f) => re.test(f)).sort();
-  } catch {
-    return null;
-  }
-  return Promise.all(files.map(async (file) => ({ file, ...parseDoc(await readFile(path.join(dir, file), 'utf8')) })));
-}
-
-const faqRaw = await loadDir(FAQ_DIR, /^faq-\d+\.md$/);
-if (!faqRaw?.length) {
+const docs = await loadDir(FAQ_DIR, /^faq-\d+\.md$/, faqDoc);
+if (!docs.length) {
   console.error(`원문이 없습니다: ${FAQ_DIR}\ntools/ 에서 재수집하세요:  cd tools && npm install && npm run refresh`);
   process.exit(1);
 }
-const docs = faqRaw.map(({ file, fm, body }) => ({
-  kind: 'faq',
-  file,
-  seq: Number(fm.faq_seq) || Number(file.slice(4, -3)),
-  title: String(fm.title || file),
-  category: String(fm.category || '(미분류)'),
-  tags: Array.isArray(fm.tags) ? fm.tags : [],
-  updated: String(fm.updated || ''),
-  source: String(fm.source || ''),
-  reads: Number(fm.read_count) || 0,
-  body,
-}));
-const notices = ((await loadDir(NOTICE_DIR, /^notice-\d+\.md$/)) || []).map(({ file, fm, body }) => ({
-  kind: 'notice',
-  file,
-  id: Number(fm.notice_id) || Number(file.slice(7, -3)),
-  title: String(fm.title || file),
-  category: String(fm.category || ''),
-  tags: [],
-  registered: String(fm.registered || ''),
-  updated: String(fm.updated || fm.registered || ''),
-  source: String(fm.source || ''),
-  reads: Number(fm.read_count) || 0,
-  pinned: fm.pinned === true,
-  body,
-}));
-for (const d of [...docs, ...notices]) {
-  d.lcTitle = d.title.toLowerCase();
-  d.lcCat = d.category.toLowerCase();
-  d.lcTags = d.tags.join(' ').toLowerCase();
-  d.lcBody = d.body.toLowerCase();
-}
-
-// UPDATES.md — "| faq-NNNN | 바뀐 내용 | ..." 표 행 → ⚠, "## YYYY-MM-DD · 제목" 섹션 → 걸리면 맨 위
-async function loadUpdates() {
-  const out = { overrides: new Map(), entries: [] };
-  const src = await readFile(UPDATES_FILE, 'utf8').catch(() => '');
-  for (const m of src.matchAll(/^\|\s*faq-(\d+)\s*\|\s*(.+?)\s*\|/gm)) out.overrides.set(Number(m[1]), m[2]);
-  for (const p of src.split(/^## /m).slice(1)) {
-    const nl = p.indexOf('\n');
-    const heading = p.slice(0, nl).trim();
-    if (!/^\d{4}-\d{2}-\d{2}/.test(heading)) continue; // 표·출처 섹션은 제외
-    const body = p.slice(nl + 1).split(/^---$/m)[0];
-    out.entries.push({ heading, body, lc: (heading + '\n' + body).toLowerCase() });
-  }
-  return out;
-}
-const updates = await loadUpdates();
-
-// REMOVED.md — | faq-NNNN | 제목 | 카테고리 | 사라짐 확인 | 대체·비고 |
-const removed = new Map();
-for (const m of (await readFile(REMOVED_FILE, 'utf8').catch(() => '')).matchAll(
-  /^\| faq-(\d+) \| (.*?) \| (.*?) \| (\d{4}-\d{2}-\d{2}) \| (.*?) \|$/gm
-)) {
-  removed.set(Number(m[1]), { seq: Number(m[1]), title: m[2].replace(/\\\|/g, '|'), category: m[3], removed_on: m[4], note: m[5] });
-}
+const notices = await loadDir(NOTICE_DIR, /^notice-\d+\.md$/, noticeDoc);
+const updates = parseUpdates(await readFile(UPDATES_FILE, 'utf8').catch(() => '')); // ⚠ 표와 정리된 공지 항목
+const removed = parseRemoved(await readFile(REMOVED_FILE, 'utf8').catch(() => '')); // 사라진 도움말
+const corpus = { faq: docs, notices, updates, removed };
 
 // ── 출력 모양 ────────────────────────────────────────────────────────────────
-const pad4 = (n) => String(n).padStart(4, '0');
 function faqOut(d, score) {
   const o = { file: d.file, seq: d.seq, title: d.title, category: d.category, tags: d.tags, updated: d.updated, source: d.source, read_count: d.reads };
   if (updates.overrides.has(d.seq)) o.notice_override = updates.overrides.get(d.seq);
@@ -225,7 +149,7 @@ if (opt.show) {
     const r = removed.get(seq);
     if (r) {
       if (opt.json) emit({ kind: 'removed', ...r });
-      console.log(`faq-${pad4(seq)} 「${r.title}」 는 지금 네이버 도움말 목록에 없다 (${r.removed_on} 재수집에서 사라짐 확인).
+      console.log(`${faqId(seq)} 「${r.title}」 는 지금 네이버 도움말 목록에 없다 (${r.removed_on} 재수집에서 사라짐 확인).
 카테고리(사라지기 전): ${r.category}
 대신: ${r.note || '(아직 정리 안 됨 — search.mjs 로 같은 주제를 찾는다)'}
 
@@ -262,20 +186,11 @@ if (opt.tree && !query) {
 }
 
 // ── 범위 좁히기 ──────────────────────────────────────────────────────────────
-let faqPool = docs;
-if (opt.cat) {
-  const c = opt.cat.toLowerCase();
-  faqPool = faqPool.filter((d) => d.lcCat.includes(c));
-  if (!faqPool.length) {
-    console.error(`"${opt.cat}" 에 해당하는 카테고리가 없습니다. --tree 로 목록을 확인하세요.`);
-    process.exit(1);
-  }
+if (opt.cat && !narrowAds(corpus, { cat: opt.cat }).faq.length) {
+  console.error(`"${opt.cat}" 에 해당하는 카테고리가 없습니다. --tree 로 목록을 확인하세요.`);
+  process.exit(1);
 }
-let noticePool = notices;
-if (opt.since) {
-  faqPool = faqPool.filter((d) => d.updated >= opt.since);
-  noticePool = noticePool.filter((n) => n.registered >= opt.since || n.updated >= opt.since);
-}
+const { faq: faqPool, notices: noticePool } = narrowAds(corpus, { cat: opt.cat, since: opt.since });
 if (opt.notices && !notices.length) {
   console.error(`공지 원문이 없습니다: ${NOTICE_DIR}\ntools/ 에서 재수집하세요:  cd tools && npm run refresh:notices`);
   process.exit(1);
@@ -308,181 +223,50 @@ if (!query) {
 }
 
 // ── 검색 ─────────────────────────────────────────────────────────────────────
-//
-// 한국어는 띄어쓰기로 형태소가 갈리지 않아서 토크나이저 없이는 정확히 못 자른다.
-// 대신 (1) 부분 문자열 매칭 — 한국어 합성어는 붙여 쓰므로 "입찰가"가 "입찰가변경"에 걸린다
-//      (2) 조사 1글자 절삭 — "광고가" → "광고"
-//      (3) IDF 가중 — 거의 모든 문서에 있는 말("네이버", "광고")은 자동으로 가중치가 0에 수렴한다.
-//          불용어 목록을 손으로 관리하지 않아도 되고, 문서 집합이 바뀌면 알아서 따라간다.
-
-const JOSA = /[은는이가을를의에도로과와만도]$/;
-const terms = query
-  .toLowerCase()
-  .split(/[\s,./?!"'()[\]{}·]+/)
-  .filter((t) => t.length >= 2);
-if (!terms.length) {
+const found = searchAds(corpus, query, {
+  limit: opt.limit,
+  today: koreaDate(new Date()),
+  cat: opt.cat,
+  since: opt.since,
+  only: opt.notices ? 'notices' : '',
+});
+if (found.error) {
   console.error('검색어가 너무 짧습니다 (2글자 이상).');
   process.exit(1);
 }
-const lcQuery = query.toLowerCase();
-const W_TITLE = 6, W_TAG = 4, W_CAT = 2, W_BODY = 1;
-
-function countIn(hay, needle) {
-  let n = 0, i = 0;
-  while ((i = hay.indexOf(needle, i)) !== -1) { n++; i += needle.length; }
-  return n;
-}
-
-/** 한 문서 집합 안에서 IDF 를 재고 랭킹한다. FAQ 와 공지는 말의 분포가 달라 따로 잰다. */
-function makeRanker(pool) {
-  const cache = new Map();
-  const idf = (form) => {
-    if (cache.has(form)) return cache.get(form);
-    let df = 0;
-    for (const d of pool) if (d.lcTitle.includes(form) || d.lcTags.includes(form) || d.lcCat.includes(form) || d.lcBody.includes(form)) df++;
-    const v = df === 0 ? 0 : Math.log(pool.length / df); // 없으면 0, 전 문서에 있으면 0 에 수렴
-    cache.set(form, v);
-    return v;
-  };
-  const scoreTerm = (d, form) => {
-    const w = idf(form);
-    if (w === 0) return [0, false];
-    let s = 0;
-    const inTitle = d.lcTitle.includes(form);
-    if (inTitle) s += W_TITLE;
-    if (d.lcTags.includes(form)) s += W_TAG;
-    if (d.lcCat.includes(form)) s += W_CAT;
-    const bc = countIn(d.lcBody, form);
-    if (bc) s += W_BODY * Math.min(bc, 3);
-    return [s * w, inTitle];
-  };
-  const rank = (tieBreak) => {
-    const out = [];
-    for (const d of pool) {
-      let score = 0, matched = 0, titleHits = 0;
-      const hits = [];
-      for (const t of terms) {
-        // 원형과 조사 절삭형 중 점수가 높은 쪽만 센다 (중복 가산 방지)
-        let [best, inTitle] = scoreTerm(d, t);
-        let bestForm = t;
-        if (t.length >= 3 && JOSA.test(t)) {
-          const trimmed = t.slice(0, -1);
-          const [s2, t2] = scoreTerm(d, trimmed);
-          if (s2 * 0.6 > best) [best, inTitle, bestForm] = [s2 * 0.6, t2, trimmed];
-        }
-        if (best > 0) {
-          matched++;
-          hits.push(bestForm);
-          if (inTitle) titleHits++;
-        }
-        score += best;
-      }
-      if (!score) continue;
-      if (d.lcTitle.includes(lcQuery)) score *= 1.8; // 질의 전체가 제목에 그대로 있으면 확실한 정답이다
-      if (terms.length > 1) score *= 1 + 0.35 * (matched - 1); // 여러 단어가 동시에 걸린 문서를 우대
-      score += tieBreak(d);
-      out.push({ d, score, hits, matched, titleHits });
-    }
-    return out.sort((a, b) => b.score - a.score);
-  };
-  return { idf, rank };
-}
-
-// FAQ 조회수는 "실제 광고주가 많이 겪는 문제"라는 약한 신호다. 동점 정리용으로만 쓴다.
-const faqRanker = makeRanker(faqPool);
-const faqScored = opt.notices ? [] : faqRanker.rank((d) => Math.log10(d.reads + 10) * 0.15);
-const faqTop = faqScored.slice(0, opt.limit || 8);
-
-// 공지: 동점이면 최근 것. 기본 검색에서는 제목에 한 낱말 이상 걸리고, 질의 낱말이 (3개 이하면) 전부 ·
-// (4개 이상이면) 60% 이상 걸린 것만 3건까지 — 본문 한 귀퉁이에 낱말이 스친 공지까지 올리면 FAQ 답을 가린다.
-const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
-const ageDays = (d) => Math.max(0, (Date.parse(today) - Date.parse(d)) / 864e5) || 0;
-const noticeRanker = makeRanker(noticePool);
-const noticeScored = noticePool.length ? noticeRanker.rank((n) => 0.3 * Math.max(0, 1 - ageDays(n.registered) / 365)) : [];
-const noticeTop = opt.notices
-  ? noticeScored.slice(0, opt.limit || 8)
-  : noticeScored.filter((r) => r.titleHits >= 1 && r.matched >= (terms.length <= 3 ? terms.length : Math.ceil(terms.length * 0.6))).slice(0, 3);
-
-// UPDATES.md 항목 — FAQ 전체 기준 IDF. FAQ 에 한 번도 안 나오는 말은 공지에만 있는 새 개념이라 가중치를 최대로 준다.
-const gCache = new Map();
-function globalWeight(form) {
-  if (gCache.has(form)) return gCache.get(form);
-  let df = 0;
-  for (const d of docs) if (d.lcTitle.includes(form) || d.lcTags.includes(form) || d.lcBody.includes(form)) df++;
-  const v = Math.log(docs.length / Math.max(df, 1));
-  gCache.set(form, v);
-  return v;
-}
-const UPDATE_MIN = 3; // "파워링크"·"순위"처럼 흔한 말 몇 개로는 안 걸리고, 드문 말 하나나 제목 일치면 걸리는 정도
-const updateHits = updates.entries
-  .map((e) => {
-    const lcHead = e.heading.toLowerCase();
-    const w = (f) => (e.lc.includes(f) ? globalWeight(f) * (lcHead.includes(f) ? 2 : 1) : 0); // 제목의 말은 두 배
-    let s = 0;
-    for (const t of terms) {
-      let best = w(t);
-      if (t.length >= 3 && JOSA.test(t)) best = Math.max(best, w(t.slice(0, -1)) * 0.6);
-      s += best;
-    }
-    return { e, s };
-  })
-  .filter((x) => x.s >= UPDATE_MIN)
-  .sort((a, b) => b.s - a.s)
-  .slice(0, 3);
-
-// 사라진 문서 — 질의의 낱말이 전부 옛 제목에 있으면 알려 준다 (옛 글을 보고 온 사용자)
-const removedHits =
-  terms.length >= 2 && !opt.notices
-    ? [...removed.values()]
-        .filter((r) => terms.every((t) => r.title.toLowerCase().includes(t) || (t.length >= 3 && JOSA.test(t) && r.title.toLowerCase().includes(t.slice(0, -1)))))
-        .slice(0, 2)
-    : [];
+const { updates: updateHits, notices: noticeTop, results: faqTop, removed: removedHits } = found;
 
 if (opt.json) {
   emit({
     query,
     cat: opt.cat,
     since: opt.since,
-    updates: updateHits.map(({ e }) => ({ heading: e.heading })),
+    updates: updateHits.map(({ heading }) => ({ heading })),
     notices: noticeTop.map((r) => noticeOut(r.d, r.score)),
     faq: faqTop.map((r) => faqOut(r.d, r.score)),
-    faq_hits: faqScored.length,
-    removed: removedHits,
+    faq_hits: found.total_hits,
+    removed: removedHits.map(({ id, ...r }) => r),
   });
-}
-
-// 매치 주변 발췌
-function snippet(d, hits, idf) {
-  const raw = d.body.replace(/\s+/g, ' ');
-  const lcRaw = raw.toLowerCase();
-  for (const f of [...hits].sort((a, b) => idf(b) - idf(a))) {
-    const j = lcRaw.indexOf(f);
-    if (j === -1) continue;
-    const from = Math.max(0, j - 55);
-    const to = Math.min(raw.length, j + f.length + 75);
-    return (from > 0 ? '…' : '') + raw.slice(from, j) + '「' + raw.slice(j, j + f.length) + '」' + raw.slice(j + f.length, to) + (to < raw.length ? '…' : '');
-  }
-  return '';
 }
 
 const scope = [opt.cat && `카테고리: ${opt.cat}`, opt.since && `${opt.since} 이후`].filter(Boolean).join(' · ');
 
 if (updateHits.length) {
   console.log(`정리된 공지 (references/UPDATES.md) — 도움말 원문보다 이쪽이 최신이다\n`);
-  for (const { e } of updateHits) console.log(`  ▶ ${e.heading}`);
+  for (const { heading } of updateHits) console.log(`  ▶ ${heading}`);
   console.log(`\n  읽기: references/UPDATES.md 의 해당 "## " 항목\n`);
 }
 
 if (noticeTop.length) {
   console.log(
     opt.notices
-      ? `"${query}"${scope ? ` (${scope})` : ''} — 공지 ${noticeScored.length}건 중 상위 ${noticeTop.length}건\n`
+      ? `"${query}"${scope ? ` (${scope})` : ''} — 공지 ${found.notice_hits}건 중 상위 ${noticeTop.length}건\n`
       : `관련 공지 원문 (references/notices/) — 시행일이 도움말 수정일보다 늦으면 공지가 맞다\n`
   );
   for (const r of noticeTop) {
     console.log(`  ▶ ${noticeLine(r.d)}`);
     if (opt.notices) {
-      const s = snippet(r.d, r.hits, noticeRanker.idf);
+      const s = snippet(r.d, r.hits, found.idf.notices);
       if (s) console.log(`      ${s}`);
     }
   }
@@ -504,13 +288,13 @@ if (!faqTop.length) {
   · node scripts/search.mjs --tree 로 카테고리를 훑고 --cat 으로 좁힌다
   · 새 기능·바뀐 정책이면 공지에 먼저 나온다 — --notices`);
 } else {
-  console.log(`"${query}"${scope ? ` (${scope})` : ''} — 도움말 ${faqScored.length}건 중 상위 ${faqTop.length}건\n`);
+  console.log(`"${query}"${scope ? ` (${scope})` : ''} — 도움말 ${found.total_hits}건 중 상위 ${faqTop.length}건\n`);
   faqTop.forEach((r, i) => {
     const d = r.d;
     console.log(`${String(i + 1).padStart(2)}. ${d.file}  ${d.title}`);
     console.log(`      ${d.category} · 수정 ${d.updated} · 조회 ${d.reads.toLocaleString()}`);
     if (d.tags.length) console.log(`      태그: ${d.tags.join('·')}`);
-    const s = snippet(d, r.hits, faqRanker.idf);
+    const s = snippet(d, r.hits, found.idf.faq);
     if (s) console.log(`      ${s}`);
     if (updates.overrides.has(d.seq)) console.log(`      ⚠ 그대로 인용하지 말 것: ${updates.overrides.get(d.seq)}`);
     console.log('');
@@ -519,7 +303,7 @@ if (!faqTop.length) {
 
 if (removedHits.length) {
   console.log(`사라진 도움말 — 옛 글에서 이 번호를 봤다면 지금은 없다 (references/REMOVED.md)`);
-  for (const r of removedHits) console.log(`  faq-${pad4(r.seq)} 「${r.title}」 ${r.removed_on} 사라짐 → ${r.note || '대체 문서 정리 안 됨'}`);
+  for (const r of removedHits) console.log(`  ${r.id} 「${r.title}」 ${r.removed_on} 사라짐 → ${r.note || '대체 문서 정리 안 됨'}`);
   console.log('');
 }
 

@@ -33,7 +33,7 @@
 다음은 이 프로젝트의 창작물이며 MIT 라이선스를 따릅니다 ([LICENSE](LICENSE)).
 
 - `SKILL.md` — 스킬 지침, 상품 지도, 워크플로
-- `scripts/search.mjs` — 도움말·공지 랭킹 검색 스크립트
+- `scripts/search.mjs` · `scripts/core.mjs` — 도움말·공지 랭킹 검색 스크립트
 - `tools/shared.mjs` · `tools/fetch-faq.mjs` · `tools/fetch-notices.mjs` — 수집 스크립트
 - `tools/build-index.mjs` — 목차·카테고리 지도·사라진 문서 목록 생성
 - `tools/check-skill.mjs` · `tools/probes.json` — 스킬 본문과 원문 대조

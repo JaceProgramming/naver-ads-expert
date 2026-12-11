@@ -12,7 +12,7 @@
  *   1. SKILL.md · README.md · UPDATES.md 의 faq-NNNN 이 살아 있는가
  *      (사라진 문서는 REMOVED.md 나 "사라진/사라졌다"를 함께 말하는 문단에서만 허용)
  *   2. 공지 번호(notice-NNNNN · "공지 NNNNN")가 references/notices/ 에 있는가 — 1년 창 밖으로 밀려나면 실패
- *   3. UPDATES.md 의 ⚠ 표가 살아 있는 도움말만 가리키는가, REMOVED.md 행이 되살아나지 않았는가
+ *   3. UPDATES.md 의 ⚠ 표가 살아 있는 도움말만 가리키는가, 항목마다 시행 기간(meta) 줄이 있는가, REMOVED.md 행이 되살아나지 않았는가
  *   4. probes.json — fact: 인용한 문장이 원문에 그대로 있는가 / override: ⚠ 가 덮어쓰는 옛 문장이 도움말에 아직 남았는가
  *   5. 문서 개수 표기(도움말 · 공지 · 사라진 문서 · [AI작성] · 카테고리)가 실제와 같은가
  */
@@ -74,6 +74,17 @@ for (const d of ['SKILL.md', 'README.md', 'references/UPDATES.md']) {
 const updates = (await tryRead('references/UPDATES.md')) || '';
 for (const m of updates.matchAll(/^\|\s*faq-(\d+)\s*\|/gm)) {
   if (!faq.has(Number(m[1]))) fail('references/UPDATES.md', `⚠ 표가 없는 문서 faq-${m[1]} 를 덮어쓴다`);
+}
+for (const [, date, title, next] of updates.matchAll(/^## (\d{4}-\d{2}-\d{2}) · (.*)\n(.*)$/gm)) {
+  const at = `references/UPDATES.md 「${date} · ${title}」`;
+  const meta = /^<!-- meta: effective=(\d{4}-\d{2}-\d{2})(?:\.\.(\d{4}-\d{2}-\d{2}))?; notices=(\d+(?:,\d+)*) -->$/.exec(next);
+  if (!meta) {
+    fail(at, '제목 바로 아래에 <!-- meta: effective=YYYY-MM-DD[..YYYY-MM-DD]; notices=번호[,번호] --> 줄이 없다');
+    continue;
+  }
+  if (meta[1] !== date) fail(at, `meta 의 시행일 ${meta[1]} 이 제목의 날짜와 다르다`);
+  if (meta[2] && meta[2] < meta[1]) fail(at, `meta 의 끝나는 날 ${meta[2]} 이 시작보다 이르다`);
+  for (const id of meta[3].split(',')) if (!notices.has(Number(id))) fail(at, `meta 의 공지 ${id} 가 references/notices/ 에 없다`);
 }
 for (const seq of removed) if (faq.has(seq)) fail('references/REMOVED.md', `faq-${String(seq).padStart(4, '0')} 가 되살아났다 — 행을 지운다 (build-index.mjs 가 다음 재수집 때 지운다)`);
 for (const m of ((await tryRead('references/REMOVED.md')) || '').matchAll(/^\| faq-(\d+) \|.*\| ([^|]*) \|$/gm)) {
