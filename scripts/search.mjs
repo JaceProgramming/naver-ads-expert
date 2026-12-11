@@ -219,7 +219,7 @@ if (opt.show) {
     if (d) {
       if (opt.json) emit({ kind: 'faq', ...faqOut(d), body: d.body });
       console.log(await readFile(path.join(FAQ_DIR, d.file), 'utf8'));
-      if (updates.overrides.has(d.seq)) console.log(`\n⚠ 이 문서는 이후 공지로 바뀐 부분이 있다 (references/UPDATES.md):\n  ${updates.overrides.get(d.seq)}`);
+      if (updates.overrides.has(d.seq)) console.log(`\n⚠ 이 문서는 그대로 인용하지 않는다 (references/UPDATES.md):\n  ${updates.overrides.get(d.seq)}`);
       process.exit(0);
     }
     const r = removed.get(seq);
@@ -512,7 +512,7 @@ if (!faqTop.length) {
     if (d.tags.length) console.log(`      태그: ${d.tags.join('·')}`);
     const s = snippet(d, r.hits, faqRanker.idf);
     if (s) console.log(`      ${s}`);
-    if (updates.overrides.has(d.seq)) console.log(`      ⚠ 이후 공지로 바뀜: ${updates.overrides.get(d.seq)}`);
+    if (updates.overrides.has(d.seq)) console.log(`      ⚠ 그대로 인용하지 말 것: ${updates.overrides.get(d.seq)}`);
     console.log('');
   });
 }
