@@ -119,7 +119,7 @@ claude plugin install naver-ads-expert@naver-ads-expert
 목록에 안 뜨면 `/reload-plugins` 또는 세션 재시작.
 
 **업데이트** — 이미 설치했다면 `/plugin` 에서 마켓플레이스를 갱신하고 `naver-ads-expert` 를 업데이트한다
-(터미널: `claude plugin marketplace update naver-ads-expert`). 버전이 1.2.0 이면 이 문서의 내용이다.
+(터미널: `claude plugin marketplace update naver-ads-expert`). 버전이 1.2.1 이면 이 문서의 내용이다.
 
 설치하면 네이버 광고 관련 질문에서 **자동으로 활성화**된다.
 `/naver-ads-expert` 로 직접 부를 수도 있다.
@@ -288,6 +288,8 @@ npm run check             # 재수집 없이 대조만
 
 ## 변경 기록
 
+- **1.2.1 (2026-12-12)** — 사라진 도움말의 대체 문서 바로잡기: `faq-1491`(디스플레이 미노출) → `faq-0917` 디스플레이 공통 점검표,
+  `faq-1399`(통합 검색) → `faq-1696` · `faq-1932`. 둘 다 「대체 문서 없음」으로 적혀 있었다. SKILL.md 미노출 워크플로에 `faq-0917` 추가.
 - **1.2.0 (2026-12-12)** — 도움말 재수집(1148 → 1182: 68건 신설 · 34건 삭제 · 718건 본문 개정, 이름 바꾸기만 고친 것을 빼면 547건). 공지 원문 311건과
   `--notices` · `--since` · `--show notice-N` 추가. `UPDATES.md` 를 보도·대행사 글 대신 **공지 원문**으로 다시 정리(⚠ 14건).
   사라진 도움말 묘비 `REMOVED.md`. SKILL.md 의 낡은 사실 수정 — 품질지수 종료, 애즈 어시스턴트 범위(11-13·12-09 공지),
