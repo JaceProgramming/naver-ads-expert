@@ -46,6 +46,10 @@ const MAX_DEPTH = Number(process.env.MAX_DEPTH || 4); // 관측된 트리 최대
 const USAGE = `사용법: node fetch-faq.mjs [옵션]     (출력 폴더: 환경변수 OUT, 기본 ./out)
 
   (옵션 없음)          전량 수집 — OUT 을 비우고 문서별 .md + INDEX.md 를 새로 쓴다 (약 1350 요청)
+  --changed            바뀐 것만 받고 INDEX.md 를 새로 쓴다 (목록 1요청 + 바뀐 문서 수). 매일 돌리는 용도.
+                       목록의 수정일·제목·카테고리가 파일과 다른 문서, 새 문서, 그리고 파일들의 가장 늦은
+                       수정일 이후에 고쳐진 문서(같은 날 두 번 고친 것을 놓치지 않게)를 받는다.
+                       카테고리 트리는 모르는 카테고리가 보일 때만 다시 받는다. 목록에서 사라진 파일은 그대로 둔다
   --list               목록만 출력 (파일 안 씀)
   --tree               카테고리 트리만 출력
   --limit N            앞 N 건만 (스모크 테스트. OUT 을 비우지 않는다)
@@ -67,6 +71,7 @@ const args = parseArgs(
     '--json': false,
     '--all': false,
     '--reindex': false,
+    '--changed': false,
     '--limit': true,
     '--since': true,
     '--only': true,
@@ -79,6 +84,7 @@ const TREE_ONLY = Boolean(args['--tree']);
 const SAVE_JSON = Boolean(args['--json']);
 const WITH_ORPHANS = Boolean(args['--all']);
 const REINDEX = Boolean(args['--reindex']);
+const CHANGED = Boolean(args['--changed']);
 const LIMIT = Number(args['--limit'] || 0);
 const SINCE = args['--since'] || '';
 const ONLY = new Set(
@@ -100,8 +106,8 @@ if (args['--only'] && !ONLY.size) {
   console.error(`--only 에 번호가 없습니다: "${args['--only']}"`);
   process.exit(2);
 }
-if (REINDEX && (LIMIT || SINCE || ONLY.size || LIST_ONLY || TREE_ONLY)) {
-  console.error('--reindex 는 다른 수집 옵션과 함께 쓸 수 없습니다.');
+if ((REINDEX || CHANGED) && (LIMIT || SINCE || ONLY.size || LIST_ONLY || TREE_ONLY || WITH_ORPHANS || (REINDEX && CHANGED))) {
+  console.error(`${REINDEX ? '--reindex' : '--changed'} 는 다른 수집 옵션과 함께 쓸 수 없습니다.`);
   process.exit(2);
 }
 
@@ -166,7 +172,7 @@ async function fetchCategoryTree() {
   return { nodes, requests };
 }
 
-/** --reindex 용: 직전 수집이 남긴 _categories.json 으로 트리를 복원한다 (요청 0회). */
+/** --reindex · --changed 용: 직전 수집이 남긴 _categories.json 으로 트리를 복원한다 (요청 0회). */
 async function loadCategoryTree() {
   try {
     const j = JSON.parse(await readFile(path.join(OUT, '_categories.json'), 'utf8'));
@@ -277,10 +283,10 @@ async function writeIndex(docs, failed, orphans, collected, total) {
 const TAG_TRIES = Number(process.env.TAG_TRIES || 15);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function fetchList() {
+async function fetchList(tries = TAG_TRIES) {
   let best = null;
   let bestCov = -1;
-  for (let i = 1; i <= TAG_TRIES; i++) {
+  for (let i = 1; i <= tries; i++) {
     const res = await getJson(`${API}?categorySeq=0&pageSize=${PAGE_SIZE}`);
     const r = res.results || [];
     const cov = r.length ? r.filter((x) => Array.isArray(x.tags)).length / r.length : 1;
@@ -289,16 +295,16 @@ async function fetchList() {
       bestCov = cov;
     }
     if (cov >= 1) break;
-    if (i < TAG_TRIES) {
-      console.warn(`  ! 태그가 빈 목록 응답 (${(cov * 100).toFixed(0)}% 채워짐) — 다시 요청 ${i}/${TAG_TRIES}`);
+    if (i < tries) {
+      console.warn(`  ! 태그가 빈 목록 응답 (${(cov * 100).toFixed(0)}% 채워짐) — 다시 요청 ${i}/${tries}`);
       await sleep(1000);
     }
   }
   return { listRes: best, tagCoverage: bestCov };
 }
 
-/** 태그가 빈 채로 온 문서는 이미 받아둔 파일의 태그를 이어받는다 (null = 모름, [] = 없음). */
-async function readOldTags() {
+/** 이미 받아둔 파일의 front matter — 번호 → { title, category, updated, tags … } */
+async function readExisting() {
   const out = new Map();
   let files = [];
   try {
@@ -308,7 +314,7 @@ async function readOldTags() {
   }
   for (const f of files) {
     const { fm } = readFrontMatter(await readFile(path.join(OUT, f), 'utf8'));
-    if (Array.isArray(fm.tags) && fm.tags.length) out.set(Number(fm.faq_seq), fm.tags);
+    out.set(Number(fm.faq_seq), fm);
   }
   return out;
 }
@@ -316,13 +322,14 @@ async function readOldTags() {
 /* ------------------------------------------------------------------- main */
 
 console.log('목록 조회…');
-// --reindex 는 태그를 파일에서 읽고, --list/--tree 는 태그를 쓰지 않는다 → 다시 묻지 않는다
+// --reindex 는 태그를 파일에서 읽고, --list/--tree 는 태그를 쓰지 않는다 → 다시 묻지 않는다.
+// --changed 는 받을 문서가 있을 때만 아래에서 다시 묻는다
 const { listRes, tagCoverage } =
   REINDEX || LIST_ONLY || TREE_ONLY
     ? { listRes: await getJson(`${API}?categorySeq=0&pageSize=${PAGE_SIZE}`), tagCoverage: 1 }
-    : await fetchList();
+    : await fetchList(CHANGED ? 1 : TAG_TRIES);
 const raw = listRes.results || [];
-if (tagCoverage < 1) {
+if (tagCoverage < 1 && !CHANGED) {
   console.warn(
     `  ! 태그가 다 찬 목록을 ${TAG_TRIES}회 안에 못 받았습니다 (최선 ${(tagCoverage * 100).toFixed(0)}%). 빈 태그는 기존 파일에서 이어받습니다.`
   );
@@ -349,7 +356,14 @@ if (SINCE) {
   console.log(`  --since ${SINCE} → ${entries.length}건 (${before - entries.length}건 제외)`);
 }
 
-let tree = REINDEX ? await loadCategoryTree() : null;
+let tree = REINDEX || CHANGED ? await loadCategoryTree() : null;
+if (CHANGED && tree) {
+  const unknown = new Set(entries.map((e) => e.categorySequence).filter((s) => !tree.nodes.has(s)));
+  if (unknown.size) {
+    console.log(`모르는 카테고리 ${unknown.size}개 (${[...unknown].slice(0, 5).join(', ')}) — 트리를 다시 받습니다`);
+    tree = null;
+  }
+}
 if (tree) {
   console.log(`카테고리 트리 — ${path.join(OUT, '_categories.json')} 에서 복원 (${tree.nodes.size}개, 요청 0회)`);
 } else {
@@ -376,14 +390,14 @@ if (TREE_ONLY) {
   process.exit(0);
 }
 
-// 태그가 빈 응답이었으면 (전량 수집이 OUT 을 비우기 전에) 기존 파일의 태그를 읽어둔다
-const oldTags = tagCoverage < 1 && !REINDEX ? await readOldTags() : new Map();
+// 태그가 빈 응답이었으면 (전량 수집이 OUT 을 비우기 전에) 기존 파일의 태그를 읽어둔다 (null = 모름, [] = 없음)
+const existing = CHANGED || (tagCoverage < 1 && !REINDEX) ? await readExisting() : new Map();
 let carried = 0;
 
 const docs = entries.map((e) => {
   let tags = e.tags;
   if (!Array.isArray(tags)) {
-    tags = oldTags.get(e.faqSequence) || [];
+    tags = existing.get(e.faqSequence)?.tags || [];
     if (tags.length) carried++;
   }
   return {
@@ -398,7 +412,7 @@ const docs = entries.map((e) => {
     readCount: e.readCount,
   };
 });
-if (carried) console.warn(`  ! 태그 ${carried}건을 기존 파일에서 이어받았습니다`);
+if (carried && !CHANGED) console.warn(`  ! 태그 ${carried}건을 기존 파일에서 이어받았습니다`);
 
 // 사이트 메뉴 순서(최상위 노드가 응답에 실려온 순서) → 카테고리 경로 → 시퀀스
 const rootOrder = new Map(
@@ -474,7 +488,27 @@ if (REINDEX) {
 
 let targets = ONLY.size ? docs.filter((d) => ONLY.has(d.seq)) : docs;
 if (LIMIT > 0) targets = targets.slice(0, LIMIT);
-const partial = LIMIT > 0 || Boolean(SINCE) || ONLY.size > 0;
+if (CHANGED) {
+  if (!existing.size) {
+    console.error(`${OUT} 에 받아둔 도움말이 없습니다. 처음에는 옵션 없이 전량 수집합니다.`);
+    process.exit(1);
+  }
+  const latest = [...existing.values()].reduce((m, f) => (f.updated > m ? f.updated : m), '');
+  targets = docs.filter((d) => {
+    const f = existing.get(d.seq);
+    const had = f?.updated || ''; // 한 번도 안 고친 문서에는 수정일이 없다
+    const same = f && d.title === f.title && (d.categoryPath.join(' > ') || '(미분류)') === f.category && d.updated <= had && d.updated < latest;
+    // 그대로인 문서는 파일에 적힌 값으로 목차를 쓴다
+    if (same) Object.assign(d, { updated: had, tags: f.tags || [], file: fileNameOf(d.seq) });
+    return !same;
+  });
+  if (targets.length && tagCoverage < 1) {
+    const { listRes: again } = await fetchList();
+    const tags = new Map((again.results || []).filter((x) => Array.isArray(x.tags)).map((x) => [x.faqSequence, x.tags]));
+    for (const d of targets) if (tags.has(d.seq)) d.tags = tags.get(d.seq);
+  }
+}
+const partial = LIMIT > 0 || Boolean(SINCE) || ONLY.size > 0 || CHANGED;
 
 if (ONLY.size && targets.length < ONLY.size) {
   const missing = [...ONLY].filter((s) => !targets.some((d) => d.seq === s));
@@ -539,8 +573,8 @@ await writeFile(
 );
 
 // 부분 수집이면 INDEX 를 덮어쓰지 않는다 (전체 목록을 담을 수 없으므로).
-// 실패분을 --only 로 되살렸으면 --reindex 로 INDEX 를 맞춘다.
-if (!partial) await writeIndex(docs, failed, orphans, targets.length - failed.length, targets.length);
+// 실패분을 --only 로 되살렸으면 --reindex 로 INDEX 를 맞춘다. --changed 는 나머지 문서를 파일에서 읽어 전체를 안다.
+if (!partial || CHANGED) await writeIndex(docs, failed, orphans, docs.length - failed.length, docs.length);
 
 const total = docs.reduce((s, d) => s + (d.chars || 0), 0);
 console.log(

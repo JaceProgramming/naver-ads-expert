@@ -12,11 +12,13 @@
  *   references/REMOVED.md     목록에서 사라진 FAQ. 옛 INDEX.md 와 새 목차를 비교해 남긴다.
  *                             사용자가 옛 링크(faq/1491)를 들고 와도 "지금은 없다 · 언제 사라졌다 · 대신 볼 문서"를
  *                             말할 수 있게 한다. 이미 적힌 행의 「대체·비고」는 사람이 채운 것이라 보존한다.
+ *   references/COLLECTED.json 원문마다 마지막으로 받은(=네이버와 맞춰 본) 날. 문서의 수집일 표기가 이 값을 따른다.
  *
  * 수집에 실패한 문서가 있으면(목차에 "## 수집 실패") 아무것도 옮기지 않고 멈춘다 — 그대로 진행하면
  * 실패한 문서가 "사라진 문서"로 기록된다. 실패분을 --only 로 받고 --reindex 한 뒤 다시 돌린다.
  *
- *   node build-index.mjs        (tools/ 에서 실행. 둘 중 있는 목차만 처리한다)
+ *   node build-index.mjs            (tools/ 에서 실행. 둘 중 있는 목차만 처리한다)
+ *   node build-index.mjs --prune    목록에서 사라진 문서의 파일도 지운다 — REMOVED.md 에 적은 뒤에. 증분 수집(--changed) 뒤에 쓴다
  */
 import { readFile, writeFile, readdir, rm, stat } from 'node:fs/promises';
 import path from 'node:path';
@@ -31,6 +33,14 @@ const FAQ_DEST = path.join(REF, 'INDEX.md');
 const NOTICE_SRC = path.join(NOTICES, 'INDEX.md');
 const NOTICE_DEST = path.join(REF, 'NOTICES.md');
 const REMOVED = path.join(REF, 'REMOVED.md');
+const COLLECTED = path.join(REF, 'COLLECTED.json');
+
+const unknown = process.argv.slice(2).filter((a) => a !== '--prune');
+if (unknown.length) {
+  console.error(`모르는 인자: ${unknown.join(' ')}   (쓸 수 있는 것: --prune)`);
+  process.exit(2);
+}
+const PRUNE = process.argv.includes('--prune');
 
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
 const tryRead = (p) => readFile(p, 'utf8').catch(() => null);
@@ -135,9 +145,15 @@ if (faqSrc) {
   await writeFile(FAQ_DEST, t);
   await rm(FAQ_SRC, { force: true });
 
+  // 사라진 문서의 파일 — REMOVED.md 에 적힌 것만 지운다
+  const pruned = PRUNE ? notListed.filter((s) => rows.has(s)) : [];
+  for (const s of pruned) await rm(path.join(FAQ, `faq-${String(s).padStart(4, '0')}.md`), { force: true });
+  const left = notListed.filter((s) => !pruned.includes(s));
+
   faqReport =
     `references/INDEX.md 갱신 — 문서 ${fresh.size}건` +
-    (notListed.length ? ` (목차에 없는 파일 ${notListed.length}건: ${notListed.slice(0, 8).join(', ')}${notListed.length > 8 ? ' …' : ''})` : '') +
+    (left.length ? ` (목차에 없는 파일 ${left.length}건: ${left.slice(0, 8).join(', ')}${left.length > 8 ? ' …' : ''})` : '') +
+    (pruned.length ? ` (사라진 문서의 파일 ${pruned.length}건을 지웠다: ${pruned.join(', ')})` : '') +
     `\nreferences/REMOVED.md — 사라진 문서 ${rows.size}건` +
     (gone.length ? ` (이번에 새로 ${gone.length}건: ${gone.map((s) => `faq-${String(s).padStart(4, '0')}`).join(', ')})` : '') +
     (revived.length ? ` · 되살아난 ${revived.length}건 제외` : '');
@@ -221,6 +237,12 @@ if (noticeSrc) {
     noticeReport = `references/NOTICES.md 갱신 — 공지 ${n}건 (${kb((await stat(NOTICE_DEST)).size)})`;
   }
 }
+
+// ── 4. 수집일 ───────────────────────────────────────────────────────────
+const collected = JSON.parse((await tryRead(COLLECTED)) || '{}');
+if (faqReport) collected.faq = today;
+if (noticeReport) collected.notices = today;
+await writeFile(COLLECTED, JSON.stringify(collected, null, 2) + '\n');
 
 console.log(
   [faqReport, `references/CATEGORIES.md 갱신 — 대분류 ${roots.size}개 / 카테고리 ${counts.size}개 / INDEX.md ${kb(indexSize)}`, noticeReport]

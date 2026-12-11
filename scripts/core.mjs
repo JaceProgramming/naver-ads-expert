@@ -137,6 +137,18 @@ export function parseRemoved(src) {
   return removed;
 }
 
+/**
+ * probes.json 한 건 — 정리된 문장이 기대는 원문 문장이 그대로인가. 어긋난 것을 돌려준다(빈 배열이면 맞다).
+ * kind=override 가 어긋나면 네이버가 도움말을 고쳤다는 뜻이라, 그 문서의 ⚠ 는 낡은 것이다.
+ */
+export function probeMisses(probe, src) {
+  const flat = src.replace(/\s+/g, ' ');
+  return [
+    ...(probe.must || []).filter((s) => !flat.includes(s)).map((text) => ({ text, now: 'gone' })),
+    ...(probe.must_not || []).filter((s) => flat.includes(s)).map((text) => ({ text, now: 'appeared' })),
+  ];
+}
+
 /* ── 순위 ─────────────────────────────────────────────────────────────────────
  *
  * 한국어는 띄어쓰기로 형태소가 갈리지 않아서 토크나이저 없이는 정확히 못 자른다.

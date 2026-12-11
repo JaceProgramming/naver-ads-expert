@@ -52,6 +52,7 @@ references/
   NOTICES.md              공지 목록 (월별)
   faq/                    네이버 공식 도움말 원문 1182건 (Markdown) + _categories.json (카테고리 트리 — reindex 가 쓴다)
   notices/                네이버애즈 공지 원문 311건 (2025-12-11 이후 등록분 + 고정 공지)
+  COLLECTED.json          받은 날짜 — 문서에 적힌 수집일을 여기에 맞춘다
 tools/
   fetch-faq.mjs           도움말 재수집        ┐ shared.mjs 와 함께 naver-doc-fetchers 수집기의
   fetch-notices.mjs       공지 재수집(증분)    ┘ 바이트 동일 사본
@@ -229,18 +230,21 @@ cd tools
 npm install
 npm run list              # 도움말 목록·수정일만 확인 (네트워크 1회)
 npm run list:notices      # 최근 1년 공지 목록만
-npm run refresh           # 도움말 전량 + 공지 증분 재수집 → INDEX · CATEGORIES · NOTICES · REMOVED → check
+npm run update            # 바뀐 것만 — 목록을 파일과 견줘 새 문서 · 고친 문서만 받고, 목차 · 개수 · 수집일을 맞춘 뒤 check
+npm run refresh           # 도움말 전량 + 공지 증분 — update 가 못 보는 변화(수정일 없이 바뀐 본문)까지
 npm run refresh:notices   # 공지만 (바뀐 공지만 본문을 받는다)
 npm run check             # 재수집 없이 대조만
 ```
 
 > ⚠️ 도움말 전량 수집은 **약 1350회 요청**(목록 1 + 트리 약 166 + 본문 1182)이다. 동시 요청은 4로 맞춰
-> 두었으니 `CONCURRENCY` 를 올리지 말 것. 공개 문서 열람 목적의 예의다. 공지는 증분이라 평소엔 목록 몇 쪽이면 끝난다.
+> 두었으니 `CONCURRENCY` 를 올리지 말 것. 공개 문서 열람 목적의 예의다. **평소에는 `npm run update` 로 충분하다** —
+> 목록(도움말 1 + 공지 17쪽)과 바뀐 문서의 본문만 받아 몇 초면 끝난다.
 
 - 특정 도움말만 다시 받으려면 `OUT=../references/faq node fetch-faq.mjs --only 189,253` 뒤 `npm run reindex`
   (부분 수집은 `INDEX.md` 를 덮어쓰지 않는다 — `--reindex` 가 이미 받은 파일로 목차를 다시 쓴다).
 - 수집에 실패한 문서가 있으면 `build-index.mjs` 가 멈춘다. 그대로 진행하면 실패한 문서가 "사라진 문서"로 기록되기 때문이다.
   안내대로 `--only` 로 실패분을 받고 `npm run reindex`.
+- 문서에 적힌 개수와 수집일은 `check-skill.mjs --fix` 가 맞춘다 (`update` · `refresh` 에 들어 있다). 이 「변경 기록」은 건드리지 않는다.
 - 새로 사라진 도움말은 `REMOVED.md` 에 빈 「대체·비고」로 더해진다. `search.mjs` 로 같은 주제의 지금 문서를 찾아 채운다.
 - **`check` 가 실패하면**: `fact` 는 원문이 바뀐 것 → SKILL.md·UPDATES.md 의 그 문장을 고친다. `override` 는 네이버가
   도움말을 고친 것 → UPDATES.md 의 ⚠ 행을 지운다. 공지 번호가 없다고 나오면 1년 창 밖으로 밀려난 것 → 그 항목을 정리한다.
@@ -291,6 +295,8 @@ npm run check             # 재수집 없이 대조만
 
 ## 변경 기록
 
+- **1.2.4 (2026-12-12)** — `npm run update`: 바뀐 도움말과 공지만 받는다. 전량(약 1350회)을 받지 않아도 원문을 최신으로 둘 수 있다.
+  문서에 적힌 개수와 수집일은 `check-skill.mjs --fix` 가 맞춘다. 스킬 본문 · 원문 · 검색 결과는 그대로다.
 - **1.2.3 (2026-12-12)** — 순위를 매기는 코드를 `scripts/core.mjs` 로 떼어 냈다. **검색 결과는 그대로다** — 질문 140개와 나머지 옵션, 모두 327가지 실행의 출력이 바이트까지 같다.
   `UPDATES.md` 항목마다 기계가 읽는 시행 기간 줄을 넣고 `check-skill.mjs` 가 확인한다.
 - **1.2.2 (2026-12-12)** — 파워컨텐츠 소재 복사: 도움말끼리 엇갈리는 `faq-0600`(불가)에 ⚠ 를 붙였다 — 뒤에 고친 `faq-1570` · `faq-0413` 은 된다고 한다.

@@ -8,10 +8,11 @@
     "list": "node fetch-faq.mjs --list",
     "tree": "node fetch-faq.mjs --tree",
     "list:notices": "node fetch-notices.mjs --list",
-    "refresh": "OUT=../references/faq node fetch-faq.mjs && OUT=../references/notices node fetch-notices.mjs && node build-index.mjs && node check-skill.mjs",
-    "refresh:faq": "OUT=../references/faq node fetch-faq.mjs && node build-index.mjs && node check-skill.mjs",
-    "refresh:notices": "OUT=../references/notices node fetch-notices.mjs && node build-index.mjs && node check-skill.mjs",
-    "reindex": "OUT=../references/faq node fetch-faq.mjs --reindex && node build-index.mjs && node check-skill.mjs",
+    "refresh": "OUT=../references/faq node fetch-faq.mjs && OUT=../references/notices node fetch-notices.mjs && node build-index.mjs && node check-skill.mjs --fix",
+    "update": "OUT=../references/faq node fetch-faq.mjs --changed && OUT=../references/notices node fetch-notices.mjs && node build-index.mjs --prune && node check-skill.mjs --fix",
+    "refresh:faq": "OUT=../references/faq node fetch-faq.mjs && node build-index.mjs && node check-skill.mjs --fix",
+    "refresh:notices": "OUT=../references/notices node fetch-notices.mjs && node build-index.mjs && node check-skill.mjs --fix",
+    "reindex": "OUT=../references/faq node fetch-faq.mjs --reindex && node build-index.mjs && node check-skill.mjs --fix",
     "check": "node check-skill.mjs"
   },
   "dependencies": {
