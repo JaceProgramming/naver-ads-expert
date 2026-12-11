@@ -176,6 +176,9 @@ function countIn(hay, needle) {
 /**
  * 한 문서 집합 안에서 IDF 를 재고 랭킹한다. 도움말 · 공지 · 가이드는 말의 분포가 달라 따로 잰다.
  * IDF 는 질의와 무관하므로 랭커를 들고 있으면 다음 질의에서 다시 쓴다.
+ *
+ * rank 의 docs 는 카테고리 · 날짜로 좁힌 문서들이다. 좁혀도 IDF 는 전체(pool)로 잰다 —
+ * 좁힌 문서로 재면 그 모두에 있는 낱말이 0점이 되어, 「환불」 카테고리에서 「환불」을 찾으면 0건이 된다.
  */
 export function makeRanker(pool) {
   const cache = new Map();
@@ -199,9 +202,9 @@ export function makeRanker(pool) {
     if (bc) s += W_BODY * Math.min(bc, 3);
     return [s * w, inTitle];
   };
-  const rank = (terms, lcQuery, tieBreak) => {
+  const rank = (terms, lcQuery, tieBreak, docs = pool) => {
     const out = [];
-    for (const d of pool) {
+    for (const d of docs) {
       let score = 0, matched = 0, titleHits = 0;
       const hits = [];
       for (const t of terms) {
@@ -247,7 +250,7 @@ export function snippet(d, hits, idf) {
 
 /* ── 검색 ─────────────────────────────────────────────────────────────────── */
 
-/** 카테고리 일부와 날짜로 좁힌다. 좁힐 것이 없으면 원래 배열을 그대로 준다(랭커를 다시 쓰려고). */
+/** 카테고리 일부와 날짜로 좁힌다. */
 export function narrowAds(corpus, { cat = '', since = '' } = {}) {
   let { faq, notices } = corpus;
   if (cat) {
@@ -284,15 +287,15 @@ export function searchAds(corpus, query, { limit = 0, today, cat = '', since = '
   const lcQuery = query.toLowerCase();
   const top = limit || 8;
   const { faq, notices } = narrowAds(corpus, { cat, since });
-  const faqRanker = faq === corpus.faq ? (corpus.faqRanker ??= makeRanker(faq)) : makeRanker(faq);
-  const noticeRanker = notices === corpus.notices ? (corpus.noticeRanker ??= makeRanker(notices)) : makeRanker(notices);
+  const faqRanker = (corpus.faqRanker ??= makeRanker(corpus.faq));
+  const noticeRanker = (corpus.noticeRanker ??= makeRanker(corpus.notices));
 
   // 도움말 조회수는 "실제 광고주가 많이 겪는 문제"라는 약한 신호다. 동점 정리용으로만 쓴다.
-  const faqScored = only === 'notices' ? [] : faqRanker.rank(terms, lcQuery, (d) => Math.log10(d.reads + 10) * 0.15);
+  const faqScored = only === 'notices' ? [] : faqRanker.rank(terms, lcQuery, (d) => Math.log10(d.reads + 10) * 0.15, faq);
 
   // 공지: 동점이면 최근 것. 기본 검색에서는 제목에 한 낱말 이상 걸리고, 질의 낱말이 (3개 이하면) 전부 ·
   // (4개 이상이면) 60% 이상 걸린 것만 3건까지 — 본문 한 귀퉁이에 낱말이 스친 공지까지 올리면 도움말 답을 가린다.
-  const noticeScored = noticeRanker.rank(terms, lcQuery, (n) => 0.3 * Math.max(0, 1 - ageDays(n.registered, today) / 365));
+  const noticeScored = noticeRanker.rank(terms, lcQuery, (n) => 0.3 * Math.max(0, 1 - ageDays(n.registered, today) / 365), notices);
   const noticeTop =
     only === 'notices'
       ? noticeScored.slice(0, top)
@@ -349,8 +352,8 @@ export function searchGuides(corpus, query, { limit = 0, cat = '', since = '' } 
   const terms = tokenize(query);
   if (!terms.length) return { error: 'too_short' };
   const { guides } = narrowGuides(corpus, { cat, since });
-  const ranker = guides === corpus.guides ? (corpus.guideRanker ??= makeRanker(guides)) : makeRanker(guides);
-  const scored = ranker.rank(terms, query.toLowerCase(), () => 0);
+  const ranker = (corpus.guideRanker ??= makeRanker(corpus.guides));
+  const scored = ranker.rank(terms, query.toLowerCase(), () => 0, guides);
   return {
     terms,
     results: scored.slice(0, limit || 8).map((r) => ({ id: `guide:${r.d.guid}`, title: r.d.title, ...r })),
