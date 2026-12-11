@@ -1,13 +1,18 @@
 {
   "name": "naver-ads-expert-tools",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "type": "module",
   "private": true,
-  "description": "네이버 광고주센터 도움말 원문 재수집 도구",
+  "description": "네이버애즈(구 광고주센터) 도움말·공지 원문 재수집 도구",
   "scripts": {
     "list": "node fetch-faq.mjs --list",
     "tree": "node fetch-faq.mjs --tree",
-    "refresh": "OUT=../references/faq node fetch-faq.mjs && node build-index.mjs"
+    "list:notices": "node fetch-notices.mjs --list",
+    "refresh": "OUT=../references/faq node fetch-faq.mjs && OUT=../references/notices node fetch-notices.mjs && node build-index.mjs && node check-skill.mjs",
+    "refresh:faq": "OUT=../references/faq node fetch-faq.mjs && node build-index.mjs && node check-skill.mjs",
+    "refresh:notices": "OUT=../references/notices node fetch-notices.mjs && node build-index.mjs && node check-skill.mjs",
+    "reindex": "OUT=../references/faq node fetch-faq.mjs --reindex && node build-index.mjs && node check-skill.mjs",
+    "check": "node check-skill.mjs"
   },
   "dependencies": {
     "cheerio": "^1.2.0",
