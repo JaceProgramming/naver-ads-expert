@@ -23,6 +23,16 @@ node tools/check-skill.mjs     # 문서 번호 · 인용 · 개수 · 화면 이
 
 ## 원문을 최신으로
 
+날마다 아침 6시쯤(한국 시간) GitHub 이 [바뀐 문서만 받아 올립니다](.github/workflows/daily.yml). 버전은 일주일에 한 번까지 저절로 오릅니다.
+한꺼번에 많이 사라지거나 바뀌면 올리지 않고 멈춥니다. 규칙은 [`tools/daily.mjs`](tools/daily.mjs) 에 있습니다.
+
+기계가 못 하는 일은 `needs-review` 이슈 하나에 모입니다.
+
+- **아직 안 본 공지** — 읽고, 도움말이나 안내서와 다른 내용이면 `UPDATES.md` 에 넣습니다. 다 봤으면 `node tools/daily.mjs --reviewed` 를 돌리고 `tools/reviewed.json` 을 함께 올립니다
+- **어긋난 문장 · 지난 「예정」 · 끝난 ⚠** — 지금 원문에 맞게 고칩니다. 어긋난 문장이 남아 있는 동안에는 원문만 올라가고 버전은 오르지 않습니다
+
+급할 때는 손으로 받습니다. 먼저 `git pull` 을 합니다.
+
 ```bash
 cd tools
 npm install
@@ -60,4 +70,5 @@ node tools/bench.mjs --report --write     # docs/benchmark.md 를 다시 쓴다
 ## 버전
 
 스킬의 내용이 바뀌면 버전을 올립니다. 올리지 않으면 이미 설치한 사람이 새 판을 받지 못합니다.
-`.claude-plugin/plugin.json` 한 곳, `.claude-plugin/marketplace.json` 두 곳, `CHANGELOG.md` 맨 위입니다.
+`.claude-plugin/plugin.json` 한 곳, `.claude-plugin/marketplace.json` 두 곳, `CHANGELOG.md` 맨 위입니다. 원문만 바뀐 판은 위의 자동 갱신이 올립니다.
+손으로 올렸으면 앱에 올릴 zip 도 새로 냅니다: `node tools/build-packs.mjs` 뒤에 `gh release create v<버전> tools/out/packs/*.zip`

@@ -54,7 +54,9 @@ claude plugin marketplace add JaceProgramming/naver-ads-expert && claude plugin 
 npx skills add JaceProgramming/naver-ads-expert -g
 ```
 
-**Claude 앱 · Gemini 앱 · ChatGPT · NotebookLM** — 파일을 올려서 써요. [앱에 올리는 방법](docs/install.md#앱에-올릴-파일-만들기)을 보세요.
+**Claude 앱 · Gemini 앱** — [스킬 zip](https://github.com/JaceProgramming/naver-ads-expert/releases/latest/download/naver-ads-expert-skill.zip)을 받아 그대로 올려요. [올리는 곳](docs/install.md#claude-앱)
+
+**ChatGPT · NotebookLM** — [파일 묶음](https://github.com/JaceProgramming/naver-ads-expert/releases/latest/download/naver-ads-expert-files.zip)을 받아 압축을 풀고 올려요. [올리는 곳](docs/install.md#chatgpt)
 
 설치한 뒤에는 "네이버 파워링크 세팅해 줘"처럼 평소 말로 물어보면 돼요. 스킬 이름을 부르지 않아도 켜져요.
 

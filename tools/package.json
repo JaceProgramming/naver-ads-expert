@@ -1,6 +1,5 @@
 {
   "name": "naver-ads-expert-tools",
-  "version": "1.3.0",
   "type": "module",
   "private": true,
   "description": "네이버애즈(구 네이버 광고주센터) 도움말 · 공지 · 등록 기준 · 광고 팁 원문 재수집 도구",
@@ -18,6 +17,7 @@
     "list:adguide": "node fetch-adguide.mjs --list",
     "list:tips": "node fetch-tips.mjs --list",
     "check": "node check-skill.mjs",
+    "daily": "node daily.mjs",
     "packs": "node build-packs.mjs"
   },
   "dependencies": {

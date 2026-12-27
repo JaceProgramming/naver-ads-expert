@@ -11,7 +11,7 @@
   어느 화면에서 무엇을 누르고 무엇을 넣는지 단계마다 적고, 단계마다 근거 문서를 단다. "세팅해 줘"라고 하면 한 단계씩 같이 간다
 - **화면 이름 찾기** — `search.mjs --menu "제외 검색어"`. 공식 문서에 적힌 메뉴 · 버튼인지, 어느 경로에 있는지 답한다. 없으면 없다고 한다
 - **첫 광고비 지원 안내** — 새로 가입한 광고주는 60일 안에 직접 신청해야 쓴 광고비를 최대 50만 원까지 쿠폰으로 돌려받는다(`faq-0704`). 세팅을 시작할 때 먼저 알린다
-- **앱에 올리는 묶음** — `node tools/build-packs.mjs` 가 Claude · Gemini 앱에 올릴 스킬 zip 과 ChatGPT · NotebookLM 에 올릴 파일 다섯 개를 만든다
+- **앱에 올리는 묶음** — Claude · Gemini 앱에 올릴 스킬 zip 과 ChatGPT · NotebookLM 에 올릴 파일 다섯 개를 [릴리스](https://github.com/JaceProgramming/naver-ads-expert/releases/latest)에서 받는다. 만드는 도구는 `tools/build-packs.mjs` 다
 
 **새로 담은 원문**
 - 광고 등록 기준 569건, 이용약관 · 운영정책 38개 조 (`references/adguide/`) — 업종 · 문구 · 규격 · 반려의 근거

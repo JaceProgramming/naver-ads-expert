@@ -59,20 +59,14 @@ npx skills add JaceProgramming/naver-ads-expert -g
 - **삭제**: `npx skills remove naver-ads-expert -g`
 - 이 설치 도구는 이름을 밝히지 않는 사용 통계를 보내요. 싫으면 앞에 `DISABLE_TELEMETRY=1` 을 붙이세요. ([skills 문서](https://skills.sh/docs/cli))
 
-## 앱에 올릴 파일 만들기
+## 앱에 올릴 파일 받기
 
-Claude 앱 · Gemini 앱 · ChatGPT · NotebookLM 은 파일을 올리는 방식이에요. 원문이 2천 개가 넘는 작은 파일이라 그대로는 올릴 수 없어서, 앱에 맞게 묶은 파일 두 개를 따로 만들어요. Node.js 18 이상이 필요하고 몇 초면 끝나요.
+Claude 앱 · Gemini 앱 · ChatGPT · NotebookLM 은 파일을 올리는 방식이에요. 쓰는 앱에 맞는 것 하나만 받으세요. 누르면 늘 가장 새 판이 받아져요.
 
-```bash
-git clone https://github.com/JaceProgramming/naver-ads-expert.git
-cd naver-ads-expert
-node tools/build-packs.mjs
-```
+- [naver-ads-expert-skill.zip](https://github.com/JaceProgramming/naver-ads-expert/releases/latest/download/naver-ads-expert-skill.zip) — Claude 앱 · Gemini 앱용. 압축을 풀지 말고 그대로 올려요
+- [naver-ads-expert-files.zip](https://github.com/JaceProgramming/naver-ads-expert/releases/latest/download/naver-ads-expert-files.zip) — ChatGPT · NotebookLM용. 압축을 풀면 원문 다섯 개와 `instructions.txt` 가 나와요
 
-`tools/out/packs/` 에 두 개가 생겨요.
-
-- `naver-ads-expert-skill.zip` — Claude 앱 · Gemini 앱용. 압축을 풀지 말고 그대로 올려요
-- `naver-ads-expert-files.zip` — ChatGPT · NotebookLM용. 압축을 풀면 원문 다섯 개와 `instructions.txt` 가 나와요
+저장소를 받아 `node tools/build-packs.mjs` 를 돌리면 같은 파일을 직접 만들 수도 있어요. `tools/out/packs/` 에 생겨요.
 
 ## Claude 앱
 

@@ -35,17 +35,10 @@ claude plugin marketplace add JaceProgramming/naver-ads-expert && claude plugin 
 npx skills add JaceProgramming/naver-ads-expert -g
 ```
 
-**Claude app, Gemini app, ChatGPT, NotebookLM.** These take file uploads. Build the upload files with Node.js 18 or later:
+**Claude app, Gemini app, ChatGPT, NotebookLM.** These take file uploads. Download the one for your app:
 
-```bash
-git clone https://github.com/JaceProgramming/naver-ads-expert.git && cd naver-ads-expert
-node tools/build-packs.mjs
-```
-
-This writes two zips to `tools/out/packs/`:
-
-- `naver-ads-expert-skill.zip` is a skill for the Claude app (**Customize → Skills → + → Create skill → Upload a skill**) and the Gemini app (**Customize → Skills → Create → Upload**)
-- `naver-ads-expert-files.zip` holds five Markdown files and `instructions.txt` for a ChatGPT project or a NotebookLM notebook
+- [`naver-ads-expert-skill.zip`](https://github.com/JaceProgramming/naver-ads-expert/releases/latest/download/naver-ads-expert-skill.zip) is a skill for the Claude app (**Customize → Skills → + → Create skill → Upload a skill**) and the Gemini app (**Customize → Skills → Create → Upload**)
+- [`naver-ads-expert-files.zip`](https://github.com/JaceProgramming/naver-ads-expert/releases/latest/download/naver-ads-expert-files.zip) holds five Markdown files and `instructions.txt` for a ChatGPT project or a NotebookLM notebook
 
 I have asked it real questions in Claude Code and Codex. In Gemini CLI I only checked that the skill loads, and in Cursor that the files land in the right place. I have not yet uploaded the packs to the apps myself. If something fails, please [open an issue](https://github.com/JaceProgramming/naver-ads-expert/issues/new/choose).
 
