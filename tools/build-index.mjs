@@ -6,18 +6,21 @@
  *
  *   references/faq/INDEX.md      → references/INDEX.md      링크 faq-0189.md      → faq/faq-0189.md
  *   references/notices/INDEX.md  → references/NOTICES.md    링크 notice-35979.md  → notices/notice-35979.md
+ *   references/adguide/INDEX.md  → references/ADGUIDE.md    링크 adguide-0028.md  → adguide/adguide-0028.md
+ *   references/tips/INDEX.md     → references/TIPS.md       링크 tip-0157.md      → tips/tip-0157.md
  *
  * 그리고
- *   references/CATEGORIES.md  카테고리 지도. INDEX.md 는 통째로 읽기엔 크다 — 지도만 있으면 --cat 으로 좁힌다.
+ *   references/CATEGORIES.md  도움말 · 등록 기준의 카테고리 지도. 목차는 통째로 읽기엔 크다 — 지도만 있으면 --cat 으로 좁힌다.
  *   references/REMOVED.md     목록에서 사라진 FAQ. 옛 INDEX.md 와 새 목차를 비교해 남긴다.
  *                             사용자가 옛 링크(faq/1491)를 들고 와도 "지금은 없다 · 언제 사라졌다 · 대신 볼 문서"를
  *                             말할 수 있게 한다. 이미 적힌 행의 「대체·비고」는 사람이 채운 것이라 보존한다.
  *   references/COLLECTED.json 원문마다 마지막으로 받은(=네이버와 맞춰 본) 날. 문서의 수집일 표기가 이 값을 따른다.
  *
- * 수집에 실패한 문서가 있으면(목차에 "## 수집 실패") 아무것도 옮기지 않고 멈춘다 — 그대로 진행하면
+ * 수집에 실패한 도움말이 있으면(목차에 "## 수집 실패") 아무것도 옮기지 않고 멈춘다 — 그대로 진행하면
  * 실패한 문서가 "사라진 문서"로 기록된다. 실패분을 --only 로 받고 --reindex 한 뒤 다시 돌린다.
+ * 공지 · 등록 기준 · 팁은 실패가 있는 묶음만 건너뛴다.
  *
- *   node build-index.mjs            (tools/ 에서 실행. 둘 중 있는 목차만 처리한다)
+ *   node build-index.mjs            (tools/ 에서 실행. 새로 만든 목차만 처리한다)
  *   node build-index.mjs --prune    목록에서 사라진 문서의 파일도 지운다 — REMOVED.md 에 적은 뒤에. 증분 수집(--changed) 뒤에 쓴다
  */
 import { readFile, writeFile, readdir, rm, stat } from 'node:fs/promises';
@@ -27,13 +30,16 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REF = path.resolve(HERE, '..', 'references');
 const FAQ = path.join(REF, 'faq');
-const NOTICES = path.join(REF, 'notices');
 const FAQ_SRC = path.join(FAQ, 'INDEX.md');
 const FAQ_DEST = path.join(REF, 'INDEX.md');
-const NOTICE_SRC = path.join(NOTICES, 'INDEX.md');
-const NOTICE_DEST = path.join(REF, 'NOTICES.md');
 const REMOVED = path.join(REF, 'REMOVED.md');
 const COLLECTED = path.join(REF, 'COLLECTED.json');
+/** 목차만 옮기면 되는 묶음 — 목록에서 사라진 문서의 파일은 수집기가 지운다. dir 이 COLLECTED.json 의 이름이기도 하다 */
+const LISTS = [
+  { dir: 'notices', dest: 'NOTICES.md', link: /\]\((notice-\d+\.md)\)/g, name: '공지' },
+  { dir: 'adguide', dest: 'ADGUIDE.md', link: /\]\(((?:adguide|terms|policy)-\d+\.md)\)/g, name: '등록 기준 · 약관 · 정책' },
+  { dir: 'tips', dest: 'TIPS.md', link: /\]\((tip-\d+\.md)\)/g, name: '광고 소식 & 팁' },
+];
 
 const unknown = process.argv.slice(2).filter((a) => a !== '--prune');
 if (unknown.length) {
@@ -47,10 +53,10 @@ const tryRead = (p) => readFile(p, 'utf8').catch(() => null);
 const LICENSE_LINE = '라이선스: 아래 문서 본문의 저작권은 네이버(주)에 있습니다. NOTICE.md 참고.';
 
 const faqSrc = await tryRead(FAQ_SRC);
-const noticeSrc = await tryRead(NOTICE_SRC);
-if (!faqSrc && !noticeSrc) {
-  console.error(`새 목차가 없습니다 (${path.relative(process.cwd(), FAQ_SRC)}, ${path.relative(process.cwd(), NOTICE_SRC)}).
-먼저 재수집하세요:  npm run refresh`);
+for (const l of LISTS) l.src = await tryRead(path.join(REF, l.dir, 'INDEX.md'));
+if (!faqSrc && !LISTS.some((l) => l.src)) {
+  console.error(`새 목차가 없습니다 (references/{faq,${LISTS.map((l) => l.dir).join(',')}}/INDEX.md).
+먼저 재수집하세요:  npm run update`);
   process.exit(1);
 }
 
@@ -72,6 +78,7 @@ function parseFaqIndex(t, prefix) {
 }
 
 const cell = (s) => String(s).replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
+const kb = (n) => `${Math.round(n / 1024)}KB`;
 /** 목차의 "출처:" 줄 아래에 안내 줄을 붙인다. 이미 있는 줄은 다시 붙이지 않는다 (다시 돌려도 같은 결과). */
 const addAfterSource = (t, extra) => {
   const missing = extra.filter((l) => !t.includes(l));
@@ -160,50 +167,60 @@ if (faqSrc) {
   if (gone.length) faqReport += `\n  → REMOVED.md 의 새 행에 「대체·비고」를 채운다 (search.mjs 로 같은 주제의 지금 문서를 찾아서)`;
 }
 
-// ── 2. CATEGORIES.md ────────────────────────────────────────────────────
-// 카테고리 순서는 INDEX.md 의 '## ' 등장 순서를 따른다. 네이버 도움말 자신의
-// 정보 구조라, 가나다순으로 다시 정렬하면 오히려 찾기 어려워진다.
-const indexText = (await tryRead(FAQ_DEST)) || '';
-const order = [];
-for (const line of indexText.split('\n')) {
-  const m = /^## (.+)$/.exec(line);
-  if (m && !m[1].startsWith('카테고리 미배정') && !order.includes(m[1])) order.push(m[1]);
-}
-
-const faqFiles = (await readdir(FAQ)).filter((f) => /^faq-\d+\.md$/.test(f));
-const counts = new Map();
-for (const f of faqFiles) {
-  const src = await readFile(path.join(FAQ, f), 'utf8');
-  const m = /^category: (.*)$/m.exec(src);
-  let cat = '(미분류)';
-  if (m) {
-    try {
-      cat = JSON.parse(m[1].trim());
-    } catch {
-      cat = m[1].trim();
-    }
+// ── 2. 공지 · 등록 기준 · 팁 목차 ─────────────────────────────────────────
+for (const l of LISTS.filter((x) => x.src)) {
+  if (/^## 수집 실패$/m.test(l.src)) {
+    console.error(`${l.name} 수집 실패가 있어 ${l.dest} 를 갱신하지 않습니다 — 수집기를 다시 돌리세요 (실패한 것만 다시 받는다).`);
+    process.exitCode = 1;
+    continue;
   }
-  counts.set(cat, (counts.get(cat) || 0) + 1);
-}
-for (const c of counts.keys()) if (!order.includes(c)) order.push(c); // INDEX.md 에 없던 카테고리도 빠뜨리지 않는다
-
-const roots = new Map();
-for (const cat of order) {
-  const n = counts.get(cat);
-  if (!n) continue;
-  const [root, ...rest] = cat.split(' > ');
-  if (!roots.has(root)) roots.set(root, { total: 0, subs: [] });
-  const r = roots.get(root);
-  r.total += n;
-  r.subs.push([rest.join(' > '), n]);
+  const t = addAfterSource(l.src.replace(l.link, `](${l.dir}/$1)`), [LICENSE_LINE]);
+  await writeFile(path.join(REF, l.dest), t);
+  await rm(path.join(REF, l.dir, 'INDEX.md'), { force: true });
+  l.report = `references/${l.dest} 갱신 — ${l.name} ${t.split(`](${l.dir}/`).length - 1}건 (${kb(Buffer.byteLength(t))})`;
 }
 
-const kb = (n) => `${Math.round(n / 1024)}KB`;
+// ── 3. CATEGORIES.md ────────────────────────────────────────────────────
+// 카테고리 순서는 목차의 '## ' 등장 순서를 따른다. 네이버 자신의 정보 구조라,
+// 가나다순으로 다시 정렬하면 오히려 찾기 어려워진다.
+/** 폴더의 문서를 분류마다 센다 → { files, kinds: 분류 수, roots: Map(대분류 → { total, subs: [[하위, n]] }) } */
+async function countCategories(dir, re, indexText) {
+  const files = (await readdir(path.join(REF, dir)).catch(() => [])).filter((f) => re.test(f));
+  const counts = new Map();
+  for (const f of files) {
+    const m = /^category: (.*)$/m.exec(await readFile(path.join(REF, dir, f), 'utf8'));
+    let cat = '(미분류)';
+    if (m) {
+      try {
+        cat = JSON.parse(m[1].trim());
+      } catch {
+        cat = m[1].trim();
+      }
+    }
+    counts.set(cat, (counts.get(cat) || 0) + 1);
+  }
+  const listed = [...indexText.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
+  const roots = new Map();
+  for (const cat of new Set([...listed, ...counts.keys()])) { // 목차에 없던 카테고리도 빠뜨리지 않는다
+    const n = counts.get(cat);
+    if (!n) continue;
+    const [root, ...rest] = cat.split(' > ');
+    if (!roots.has(root)) roots.set(root, { total: 0, subs: [] });
+    const r = roots.get(root);
+    r.total += n;
+    r.subs.push([rest.join(' > '), n]);
+  }
+  return { files, kinds: counts.size, roots };
+}
+const indexText = (await tryRead(FAQ_DEST)) || '';
+const help = await countCategories('faq', /^faq-\d+\.md$/, indexText);
+const rules = await countCategories('adguide', /^(?:adguide|terms|policy)-\d+\.md$/, (await tryRead(path.join(REF, 'ADGUIDE.md'))) || '');
+
 const indexSize = indexText ? (await stat(FAQ_DEST)).size : 0;
 const cats = [
   '# 카테고리 지도',
   '',
-  `문서 ${faqFiles.length}건 / 대분류 ${roots.size}개 / 카테고리 ${counts.size}개. 네이버 도움말 자신의 분류 순서를 그대로 따른다.`,
+  `문서 ${help.files.length}건 / 대분류 ${help.roots.size}개 / 카테고리 ${help.kinds}개. 네이버 도움말 자신의 분류 순서를 그대로 따른다.`,
   '',
   '검색어가 잘 안 걸릴 때 여기서 범위를 잡고 다시 찾는다:',
   '',
@@ -215,37 +232,38 @@ const cats = [
   `문서 전체 목록은 \`INDEX.md\` — ${kb(indexSize)}라 통째로 읽지 말고 grep 하거나 search.mjs 를 쓸 것.`,
   '',
 ];
-for (const [root, r] of roots) {
-  cats.push(`## ${root} — ${r.total}건`, '');
-  for (const [sub, n] of r.subs) cats.push(sub ? `- ${sub} (${n})` : `- (루트 직속) (${n})`);
-  cats.push('');
+const tree = ({ roots }, level) => {
+  for (const [root, r] of roots) {
+    cats.push(`${level} ${root} — ${r.total}건`, '');
+    for (const [sub, n] of r.subs) cats.push(sub ? `- ${sub} (${n})` : `- (루트 직속) (${n})`);
+    cats.push('');
+  }
+};
+tree(help, '##');
+if (rules.files.length) {
+  cats.push(
+    '## 광고 등록 기준 · 약관 · 정책의 분류',
+    '',
+    `문서 ${rules.files.length}건. 같은 업종이라도 상품마다 기준이 따로 있다 — 첫 칸(상품)이 묻는 상품과 같은지 본다.`,
+    '`node scripts/search.mjs "<질의>" --adguide --cat "<상품이나 분류>"` 로 좁힌다. 전체 목록은 `ADGUIDE.md`.',
+    ''
+  );
+  tree(rules, '###');
 }
 await writeFile(path.join(REF, 'CATEGORIES.md'), cats.join('\n'));
-
-// ── 3. 공지 목차 ─────────────────────────────────────────────────────────
-let noticeReport = '';
-if (noticeSrc) {
-  if (/^## 수집 실패$/m.test(noticeSrc)) {
-    console.error('공지 수집 실패가 있어 NOTICES.md 를 갱신하지 않습니다 — fetch-notices.mjs 를 다시 돌리세요 (증분이라 실패분만 받는다).');
-    process.exitCode = 1;
-  } else {
-    let t = noticeSrc.replace(/\]\((notice-\d+\.md)\)/g, '](notices/$1)');
-    t = addAfterSource(t, [LICENSE_LINE]);
-    await writeFile(NOTICE_DEST, t);
-    await rm(NOTICE_SRC, { force: true });
-    const n = (t.match(/\]\(notices\//g) || []).length;
-    noticeReport = `references/NOTICES.md 갱신 — 공지 ${n}건 (${kb((await stat(NOTICE_DEST)).size)})`;
-  }
-}
 
 // ── 4. 수집일 ───────────────────────────────────────────────────────────
 const collected = JSON.parse((await tryRead(COLLECTED)) || '{}');
 if (faqReport) collected.faq = today;
-if (noticeReport) collected.notices = today;
+for (const l of LISTS) if (l.report) collected[l.dir] = today;
 await writeFile(COLLECTED, JSON.stringify(collected, null, 2) + '\n');
 
 console.log(
-  [faqReport, `references/CATEGORIES.md 갱신 — 대분류 ${roots.size}개 / 카테고리 ${counts.size}개 / INDEX.md ${kb(indexSize)}`, noticeReport]
+  [
+    faqReport,
+    ...LISTS.map((l) => l.report),
+    `references/CATEGORIES.md 갱신 — 도움말 대분류 ${help.roots.size}개 / 카테고리 ${help.kinds}개 / INDEX.md ${kb(indexSize)}`,
+  ]
     .filter(Boolean)
     .join('\n')
 );

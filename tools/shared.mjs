@@ -1,10 +1,11 @@
 /**
- * ads.naver.com 수집기 둘(fetch-faq.mjs · fetch-notices.mjs)이 같이 쓰는 것
+ * ads.naver.com 수집기 넷(fetch-faq · fetch-notices · fetch-adguide · fetch-tips)이 같이 쓰는 것
  *
  *   getJson()       JSON 요청 — 타임아웃 · 지수 백오프 재시도 (404 는 재시도하지 않는다)
+ *   getText()       같은 요청을 HTML 로 (약관 · 운영정책 페이지)
  *   pool()          동시 실행 풀
  *   extractBody()   스마트에디터 HTML → Markdown
- *                   (도움말 상세의 content 와 공지 상세의 renderHtml 이 같은 스마트에디터 출력이다)
+ *                   (도움말 · 등록 기준 · 팁 상세의 content 와 공지 상세의 renderHtml 이 같은 스마트에디터 출력이다)
  *   ymd() 등        front matter 직렬화
  *   parseArgs()     모르는 인자를 거부하는 인자 파서
  *
@@ -15,7 +16,7 @@
  * ── 이 파일은 두 곳에 산다 ──────────────────────────────────────────────
  *   정본  naver-doc-fetchers/ads-help/shared.mjs
  *   사본  naver-ads-expert 리포의 tools/shared.mjs
- * fetch-faq.mjs · fetch-notices.mjs 와 함께 바이트 동일하게 유지한다. 고쳤으면 복사하고 diff 로 확인할 것.
+ * 수집기 넷과 함께 바이트 동일하게 유지한다. 고쳤으면 복사하고 diff 로 확인할 것.
  */
 
 import * as cheerio from 'cheerio';
@@ -74,12 +75,15 @@ export const TIMEOUT_MS = Number(process.env.TIMEOUT_MS || 20000);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export async function getJson(url, { tries = 4, timeout = TIMEOUT_MS } = {}) {
+export const getJson = (url, opts) => request(url, 'application/json', (res) => res.json(), opts);
+export const getText = (url, opts) => request(url, 'text/html', (res) => res.text(), opts);
+
+async function request(url, accept, read, { tries = 4, timeout = TIMEOUT_MS } = {}) {
   let lastErr;
   for (let i = 1; i <= tries; i++) {
     try {
       const res = await fetch(url, {
-        headers: { 'User-Agent': UA, Accept: 'application/json', 'Accept-Language': 'ko' },
+        headers: { 'User-Agent': UA, Accept: accept, 'Accept-Language': 'ko' },
         signal: AbortSignal.timeout(timeout),
       });
       if (!res.ok) {
@@ -91,7 +95,7 @@ export async function getJson(url, { tries = 4, timeout = TIMEOUT_MS } = {}) {
         if (res.status === 400) throw Object.assign(err, { fatal: true });
         throw err;
       }
-      return await res.json();
+      return await read(res);
     } catch (err) {
       lastErr = err;
       if (err.name === 'TimeoutError' || err.name === 'AbortError') {

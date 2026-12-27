@@ -1,19 +1,24 @@
 {
   "name": "naver-ads-expert-tools",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "type": "module",
   "private": true,
-  "description": "네이버애즈(구 광고주센터) 도움말·공지 원문 재수집 도구",
+  "description": "네이버애즈(구 네이버 광고주센터) 도움말 · 공지 · 등록 기준 · 광고 팁 원문 재수집 도구",
   "scripts": {
+    "update": "OUT=../references/faq node fetch-faq.mjs --changed && OUT=../references/notices node fetch-notices.mjs && OUT=../references/adguide node fetch-adguide.mjs && OUT=../references/tips node fetch-tips.mjs && node build-index.mjs --prune && node check-skill.mjs --fix",
+    "refresh": "OUT=../references/faq node fetch-faq.mjs && OUT=../references/notices node fetch-notices.mjs && OUT=../references/adguide node fetch-adguide.mjs --force && OUT=../references/tips node fetch-tips.mjs && node build-index.mjs && node check-skill.mjs --fix",
+    "refresh:faq": "OUT=../references/faq node fetch-faq.mjs && node build-index.mjs && node check-skill.mjs --fix",
+    "refresh:notices": "OUT=../references/notices node fetch-notices.mjs && node build-index.mjs && node check-skill.mjs --fix",
+    "refresh:adguide": "OUT=../references/adguide node fetch-adguide.mjs && node build-index.mjs && node check-skill.mjs --fix",
+    "refresh:tips": "OUT=../references/tips node fetch-tips.mjs && node build-index.mjs && node check-skill.mjs --fix",
+    "reindex": "OUT=../references/faq node fetch-faq.mjs --reindex && node build-index.mjs && node check-skill.mjs --fix",
     "list": "node fetch-faq.mjs --list",
     "tree": "node fetch-faq.mjs --tree",
     "list:notices": "node fetch-notices.mjs --list",
-    "refresh": "OUT=../references/faq node fetch-faq.mjs && OUT=../references/notices node fetch-notices.mjs && node build-index.mjs && node check-skill.mjs --fix",
-    "update": "OUT=../references/faq node fetch-faq.mjs --changed && OUT=../references/notices node fetch-notices.mjs && node build-index.mjs --prune && node check-skill.mjs --fix",
-    "refresh:faq": "OUT=../references/faq node fetch-faq.mjs && node build-index.mjs && node check-skill.mjs --fix",
-    "refresh:notices": "OUT=../references/notices node fetch-notices.mjs && node build-index.mjs && node check-skill.mjs --fix",
-    "reindex": "OUT=../references/faq node fetch-faq.mjs --reindex && node build-index.mjs && node check-skill.mjs --fix",
-    "check": "node check-skill.mjs"
+    "list:adguide": "node fetch-adguide.mjs --list",
+    "list:tips": "node fetch-tips.mjs --list",
+    "check": "node check-skill.mjs",
+    "packs": "node build-packs.mjs"
   },
   "dependencies": {
     "cheerio": "^1.2.0",

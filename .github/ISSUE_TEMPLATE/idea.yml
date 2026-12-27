@@ -1,0 +1,17 @@
+name: 이런 것도 되면 좋겠어요
+description: 더 다뤄 줬으면 하는 상황이나 빠진 공식 문서
+title: "[제안] "
+labels: ["idea"]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: 어떤 일을 하다가 필요했나요
+      placeholder: 병원 광고 심의필 번호를 어디에 넣는지 단계로 알려 주면 좋겠어요
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 관련된 네이버 공식 문서 주소
+      description: 알고 있으면 적어 주세요. 이 스킬은 공식 문서에 있는 것만 답합니다

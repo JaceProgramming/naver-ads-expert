@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- banner.png 의 원본. 글꼴은 Paperlogy(OFL). 고친 뒤 1280×640 을 2배로 찍는다:
+     chrome --headless=new --force-device-scale-factor=2 --window-size=1280,640 --screenshot=banner.png banner.html
+     노선의 정거장은 references/setup/ 의 실제 순서다 — 그 상품에 없는 단계에는 역을 그리지 않는다 -->
+<html lang="ko">
+<meta charset="utf-8">
+<title>네이버애즈 전문가 — 배너</title>
+<style>
+  * { margin: 0; box-sizing: border-box }
+  body { width: 1280px; height: 640px; background: #fff; font-family: Paperlogy, Pretendard, sans-serif; overflow: hidden }
+  svg { display: block }
+  text { fill: #16203a }
+  .title { font-size: 82px; font-weight: 800; letter-spacing: -1px }
+  .lead { font-size: 31px; font-weight: 500 }
+  .stop { font-size: 22px; font-weight: 600; text-anchor: middle }
+  .plate { font-size: 23px; font-weight: 700; text-anchor: middle; fill: #fff }
+  .foot { font-size: 19px; font-weight: 500; fill: #55617c }
+</style>
+<svg width="1280" height="640" viewBox="0 0 1280 640" id="map"></svg>
+<script>
+  const INK = '#16203a';
+  const X = { 계정: 106, 비즈채널: 228, 비즈머니: 350, 환승: 426, 캠페인: 604, 광고그룹: 722, 키워드: 836, 소재: 936, 계약: 1022, 종점: 1072 };
+  const MID = 404, GAP = 58, LANE = 15, WIDE = 12;
+  const LINES = [
+    ['파워링크', '#1d4ed8', ['캠페인', '광고그룹', '키워드', '소재']],
+    ['쇼핑검색', '#e8650c', ['캠페인', '광고그룹', '소재']],
+    ['플레이스', '#d42a68', ['캠페인', '광고그룹', '소재']],
+    ['브랜드검색', '#6a39cc', ['캠페인', '광고그룹', '키워드', '소재', '계약']],
+    ['디스플레이', '#0a8784', ['캠페인', '광고그룹', '소재']],
+  ];
+  const text = (x, y, cls, s, more = '') => `<text x="${x}" y="${y}" class="${cls}" ${more}>${s}</text>`;
+  let s = text(62, 122, 'title', '네이버애즈 전문가') + text(65, 182, 'lead', '네이버 광고 세팅을 한 정거장씩 같이 가는 AI 스킬');
+  // 다섯 노선이 나란히 나와서 바깥쪽부터 45도로 꺾인다
+  LINES.forEach(([, color], i) => {
+    const n = i - 2, dir = Math.sign(n), from = MID + n * LANE, to = MID + n * GAP, rise = Math.abs(to - from);
+    const bend = X.환승 + 26 + (2 - Math.abs(n)) * 9;
+    s += `<polyline points="${X.환승},${from} ${dir ? `${bend},${from} ${bend + rise},${to} ` : ''}${X.종점 + 20},${to}" fill="none" stroke="${color}" stroke-width="${WIDE}" stroke-linejoin="round"/>`;
+  });
+  s += `<path d="M${X.계정} ${MID} H${X.환승}" stroke="${INK}" stroke-width="16"/>`;
+  for (const [k, name] of [['계정', '광고 계정'], ['비즈채널', '비즈채널'], ['비즈머니', '비즈머니']]) s += `<circle cx="${X[k]}" cy="${MID}" r="13" fill="#fff" stroke="${INK}" stroke-width="7"/>` + text(X[k], MID + 50, 'stop', name);
+  s += `<rect x="${X.환승 - 16}" y="${MID - 48}" width="32" height="96" rx="16" fill="#fff" stroke="${INK}" stroke-width="7"/>`;
+  for (const k of ['캠페인', '광고그룹', '키워드', '소재', '계약']) s += text(X[k], MID - 2 * GAP - 32, 'stop', k);
+  LINES.forEach(([name, color, stops], i) => {
+    const y = MID + (i - 2) * GAP;
+    for (const k of stops) s += `<circle cx="${X[k]}" cy="${y}" r="11.5" fill="#fff" stroke="${color}" stroke-width="6"/>`;
+    s += `<rect x="${X.종점}" y="${y - 21}" width="146" height="42" rx="21" fill="${color}"/>` + text(X.종점 + 73, y + 8, 'plate', name);
+  });
+  s += text(65, 598, 'foot', 'Claude, Codex, Cursor, Gemini CLI, ChatGPT 에서 쓸 수 있어요') + text(1218, 598, 'foot', '네이버와 무관한 오픈소스 프로젝트', 'text-anchor="end"');
+  document.getElementById('map').innerHTML = s;
+</script>
+</html>

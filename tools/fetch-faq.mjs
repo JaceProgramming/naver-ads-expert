@@ -49,6 +49,7 @@ const USAGE = `사용법: node fetch-faq.mjs [옵션]     (출력 폴더: 환경
   --changed            바뀐 것만 받고 INDEX.md 를 새로 쓴다 (목록 1요청 + 바뀐 문서 수). 매일 돌리는 용도.
                        목록의 수정일·제목·카테고리가 파일과 다른 문서, 새 문서, 그리고 파일들의 가장 늦은
                        수정일 이후에 고쳐진 문서(같은 날 두 번 고친 것을 놓치지 않게)를 받는다.
+                       받아 보니 조회수만 다르면 파일을 그대로 둔다.
                        카테고리 트리는 모르는 카테고리가 보일 때만 다시 받는다. 목록에서 사라진 파일은 그대로 둔다
   --list               목록만 출력 (파일 안 씀)
   --tree               카테고리 트리만 출력
@@ -527,6 +528,8 @@ console.log(
 
 const failed = [];
 let done = 0;
+let same = 0;
+const noReads = (s) => s.replace(/^read_count: \d+$/m, '');
 
 await pool(targets, CONCURRENCY, async (doc) => {
   try {
@@ -544,13 +547,16 @@ await pool(targets, CONCURRENCY, async (doc) => {
     if (detail.modYmdt) doc.updated = ymd(detail.modYmdt);
 
     const file = fileNameOf(doc.seq);
-    await writeFile(
-      path.join(OUT, file),
-      `${frontMatter(doc, detail)}# ${doc.title}\n\n${md}\n`
-    );
+    const text = `${frontMatter(doc, detail)}# ${doc.title}\n\n${md}\n`;
     doc.file = file;
     doc.chars = md.length;
     done++;
+    // 조회수는 날마다 오른다. 그것만 다르면 파일을 건드리지 않아야 「바뀐 문서」가 진짜 바뀐 문서가 된다
+    if (CHANGED && noReads(await readFile(path.join(OUT, file), 'utf8').catch(() => '')) === noReads(text)) {
+      same++;
+      return;
+    }
+    await writeFile(path.join(OUT, file), text);
     console.log(`  ✓ ${file}  ${String(md.length).padStart(6)}자  ${doc.title.slice(0, 44)}`);
   } catch (err) {
     failed.push({ ...doc, error: err.message });
@@ -578,7 +584,7 @@ if (!partial || CHANGED) await writeIndex(docs, failed, orphans, docs.length - f
 
 const total = docs.reduce((s, d) => s + (d.chars || 0), 0);
 console.log(
-  `\n완료: ${done}/${targets.length}건, 총 ${total.toLocaleString()}자 → ${path.relative(process.cwd(), OUT) || OUT}/`
+  `\n완료: ${done}/${targets.length}건${same ? ` (그 가운데 ${same}건은 조회수 말고 그대로)` : ''}, 총 ${total.toLocaleString()}자 → ${path.relative(process.cwd(), OUT) || OUT}/`
 );
 if (failed.length) {
   console.log(`실패 ${failed.length}건: ${failed.slice(0, 10).map((f) => f.seq).join(', ')}${failed.length > 10 ? ' …' : ''}`);
