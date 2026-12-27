@@ -162,9 +162,10 @@ function sinceVersion() {
   const at = (k) => git('diff', '--cached', '--no-renames', '--name-status', rev, '--', `references/${k.dir}`).split('\n').map((l) => l.split('\t')).filter(([s, f]) => s && /-\d+\.md$/.test(f));
   return KINDS.map((k) => {
     const rows = at(k);
-    const n = (s) => rows.filter(([x]) => x === s).length;
-    const lost = n('D');
-    return { ...k, added: n('A'), changed: n('M'), removed: k.dir === 'notices' ? 0 : lost, expired: k.dir === 'notices' ? lost : 0, news: rows.filter(([s]) => s === 'A').map(([, f]) => path.basename(f)) };
+    const of = (s) => rows.filter(([x]) => x === s).map(([, f]) => f);
+    const lost = of('D');
+    const expired = lost.filter((f) => k.dir === 'notices' && parseDoc(git('show', `${rev}:${f}`)).fm.registered < oldest).length;
+    return { ...k, added: of('A').length, changed: of('M').length, removed: lost.length - expired, expired, news: of('A').map((f) => path.basename(f)) };
   });
 }
 
