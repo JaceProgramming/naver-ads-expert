@@ -7,7 +7,7 @@ It carries 2,216 official documents from Naver Ads (N Ads, formerly Naver Advert
 
 [한국어](README.md) · [Benchmark](docs/benchmark.md) (Korean) · [Changelog](CHANGELOG.md) (Korean)
 
-If you sell to people in Korea, you will probably advertise on Naver. The help pages are only in Korean, menus keep moving, and every ad product has its own rules. General-purpose AI often gets this wrong.
+If you sell to people in Korea, you will probably advertise on Naver. The help pages are only in Korean, menus keep moving, and every ad product has its own rules. Without this skill, Claude did not cite an official Naver page in any of my 24 test answers.
 
 **You can ask in English.** The skill reads the Korean originals and answers in your language. Button names stay in Korean so you can match them on screen.
 
