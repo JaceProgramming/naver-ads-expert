@@ -1,12 +1,12 @@
 ---
 title: "[ADVoost 쇼핑/쇼핑검색광고] 네이버 PC 메인 쇼핑블록 '홀리데이+세일' 탭 운영 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 35824
 source: "https://ads.naver.com/notice/35824"
 registered: "2026-12-03"
-updated: "2026-12-03"
-modified_at: "2026-12-03T17:00:00"
-read_count: 6797
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 12859
 ---
 # [ADVoost 쇼핑/쇼핑검색광고] 네이버 PC 메인 쇼핑블록 '홀리데이+세일' 탭 운영 안내
 

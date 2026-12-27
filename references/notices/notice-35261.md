@@ -1,12 +1,12 @@
 ---
 title: "[쇼핑검색광고/ADVoost 쇼핑] 네이버 뉴스-모바일/네이버 메인-모바일(언론사편집, 엔터, 스포츠) 지면 노출 확대 "
-category: "공통"
+category: "(미분류)"
 notice_id: 35261
 source: "https://ads.naver.com/notice/35261"
 registered: "2026-11-04"
-updated: "2026-11-04"
-modified_at: "2026-11-04T18:59:00"
-read_count: 5390
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 6630
 ---
 # [쇼핑검색광고/ADVoost 쇼핑] 네이버 뉴스-모바일/네이버 메인-모바일(언론사편집, 엔터, 스포츠) 지면 노출 확대 
 

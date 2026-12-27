@@ -1,12 +1,12 @@
 ---
 title: "네이버웹툰 보장형 광고 상품명 변경 안내"
-category: "보장형 디스플레이 광고"
+category: "(미분류)"
 notice_id: 34475
 source: "https://ads.naver.com/notice/34475"
 registered: "2026-10-01"
-updated: "2026-10-01"
-modified_at: "2026-10-01T17:00:00"
-read_count: 4089
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:21"
+read_count: 5681
 ---
 # 네이버웹툰 보장형 광고 상품명 변경 안내
 

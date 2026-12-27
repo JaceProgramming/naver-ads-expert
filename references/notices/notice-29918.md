@@ -1,12 +1,12 @@
 ---
 title: "2026년 3월 신용카드 무이자 할부 혜택"
-category: "공통"
+category: "(미분류)"
 notice_id: 29918
 source: "https://ads.naver.com/notice/29918"
 registered: "2026-02-27"
-updated: "2026-02-27"
-modified_at: "2026-02-27T10:42:17"
-read_count: 8861
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 9078
 ---
 # 2026년 3월 신용카드 무이자 할부 혜택
 

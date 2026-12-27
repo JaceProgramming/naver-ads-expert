@@ -1,12 +1,12 @@
 ---
 title: "공식 파트너사 안내 페이지 개편 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 28762
 source: "https://ads.naver.com/notice/28762"
 registered: "2026-01-08"
-updated: "2026-01-08"
-modified_at: "2026-01-08T14:00:00"
-read_count: 12192
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 12643
 ---
 # 공식 파트너사 안내 페이지 개편 안내
 

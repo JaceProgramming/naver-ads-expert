@@ -1,12 +1,12 @@
 ---
 title: "(수정) 네이버쇼핑 카테고리 개편에 따른 캠페인 점검 권장 안내 (4/20~4/24)"
-category: "공통"
+category: "(미분류)"
 notice_id: 30890
 source: "https://ads.naver.com/notice/30890"
 registered: "2026-04-20"
-updated: "2026-04-22"
-modified_at: "2026-04-22T17:58:03"
-read_count: 12214
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 12947
 ---
 # (수정) 네이버쇼핑 카테고리 개편에 따른 캠페인 점검 권장 안내 (4/20~4/24)
 

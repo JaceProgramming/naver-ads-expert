@@ -1,12 +1,12 @@
 ---
 title: "[재발급 완료] 2월10일 직접운영광고주 쿠폰 금액 오발행"
-category: "공통"
+category: "(미분류)"
 notice_id: 29585
 source: "https://ads.naver.com/notice/29585"
 registered: "2026-02-10"
-updated: "2026-02-10"
-modified_at: "2026-02-10T20:15:43"
-read_count: 9698
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 9923
 ---
 # [재발급 완료] 2월10일 직접운영광고주 쿠폰 금액 오발행
 

@@ -1,12 +1,12 @@
 ---
 title: "플레이스광고 노출 개수 및 구성 변경 테스트 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 35081
 source: "https://ads.naver.com/notice/35081"
 registered: "2026-10-29"
-updated: "2026-10-29"
-modified_at: "2026-10-29T17:00:00"
-read_count: 12164
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 13554
 ---
 # 플레이스광고 노출 개수 및 구성 변경 테스트 안내
 

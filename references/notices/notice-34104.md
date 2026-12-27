@@ -1,12 +1,12 @@
 ---
 title: "[ADVoost 쇼핑/쇼핑검색광고] 네이버 PC 메인 쇼핑블록 '카테고리픽' 탭 신설 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 34104
 source: "https://ads.naver.com/notice/34104"
 registered: "2026-09-09"
-updated: "2026-09-11"
-modified_at: "2026-09-11T11:08:42"
-read_count: 5262
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 6258
 ---
 # [ADVoost 쇼핑/쇼핑검색광고] 네이버 PC 메인 쇼핑블록 '카테고리픽' 탭 신설 안내
 

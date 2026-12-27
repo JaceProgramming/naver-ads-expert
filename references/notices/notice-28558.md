@@ -1,12 +1,12 @@
 ---
 title: "2026년 1월 신용카드 무이자 할부 혜택"
-category: "공통"
+category: "(미분류)"
 notice_id: 28558
 source: "https://ads.naver.com/notice/28558"
 registered: "2025-12-30"
-updated: "2025-12-30"
-modified_at: "2025-12-30T18:01:13"
-read_count: 9857
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 10102
 ---
 # 2026년 1월 신용카드 무이자 할부 혜택
 

@@ -1,12 +1,12 @@
 ---
 title: "(수정) 2026년 2분기 네이버쇼핑 카테고리 개편에 따른 캠페인 점검 권장 안내 (7/6~7/15)"
-category: "공통"
+category: "(미분류)"
 notice_id: 32617
 source: "https://ads.naver.com/notice/32617"
 registered: "2026-07-06"
-updated: "2026-07-06"
-modified_at: "2026-07-06T13:37:47"
-read_count: 11489
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 12500
 ---
 # (수정) 2026년 2분기 네이버쇼핑 카테고리 개편에 따른 캠페인 점검 권장 안내 (7/6~7/15)
 

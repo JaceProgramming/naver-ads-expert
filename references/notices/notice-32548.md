@@ -1,12 +1,12 @@
 ---
 title: "2026년 7월 신용카드 무이자 할부 혜택"
-category: "공통"
+category: "(미분류)"
 notice_id: 32548
 source: "https://ads.naver.com/notice/32548"
 registered: "2026-06-30"
-updated: "2026-06-30"
-modified_at: "2026-06-30T12:01:33"
-read_count: 3168
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 3612
 ---
 # 2026년 7월 신용카드 무이자 할부 혜택
 

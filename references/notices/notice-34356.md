@@ -1,12 +1,12 @@
 ---
 title: "(업데이트3) 파워링크 AI 요약텍스트 기능 제공 및 운영 기준 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 34356
 source: "https://ads.naver.com/notice/34356"
 registered: "2026-10-07"
-updated: "2026-10-08"
-modified_at: "2026-10-08T09:34:09"
-read_count: 14547
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 16787
 ---
 # (업데이트3) 파워링크 AI 요약텍스트 기능 제공 및 운영 기준 안내
 

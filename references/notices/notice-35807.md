@@ -1,12 +1,12 @@
 ---
 title: "[ADVoost 쇼핑] 네이버 AI탭 쇼핑 광고 노출 테스트 안내"
-category: "디스플레이 광고"
+category: "(미분류)"
 notice_id: 35807
 source: "https://ads.naver.com/notice/35807"
 registered: "2026-12-02"
-updated: "2026-12-02"
-modified_at: "2026-12-02T17:00:00"
-read_count: 5957
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 19117
 ---
 # [ADVoost 쇼핑] 네이버 AI탭 쇼핑 광고 노출 테스트 안내
 

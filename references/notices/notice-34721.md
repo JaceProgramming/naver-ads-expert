@@ -1,12 +1,12 @@
 ---
 title: "[ADVoost 쇼핑/쇼핑검색광고] 네이버 메인 MO 카·테크 주제판 광고 노출 안내 "
-category: "공통"
+category: "(미분류)"
 notice_id: 34721
 source: "https://ads.naver.com/notice/34721"
 registered: "2026-10-12"
-updated: "2026-10-12"
-modified_at: "2026-10-12T17:23:56"
-read_count: 5290
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 6471
 ---
 # [ADVoost 쇼핑/쇼핑검색광고] 네이버 메인 MO 카·테크 주제판 광고 노출 안내 
 

@@ -1,12 +1,12 @@
 ---
 title: "네이버애즈 리브랜딩에 따른 이용약관 및 운영정책 개정 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 35066
 source: "https://ads.naver.com/notice/35066"
 registered: "2026-10-28"
-updated: "2026-10-28"
-modified_at: "2026-10-28T14:15:54"
-read_count: 4825
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 6586
 ---
 # 네이버애즈 리브랜딩에 따른 이용약관 및 운영정책 개정 안내
 

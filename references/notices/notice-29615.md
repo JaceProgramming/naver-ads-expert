@@ -1,12 +1,12 @@
 ---
 title: "(수정) 통합 플랫폼 전환에 따른 검색광고 리포트 변경 사항 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 29615
 source: "https://ads.naver.com/notice/29615"
 registered: "2026-03-10"
-updated: "2026-03-30"
-modified_at: "2026-03-30T15:35:28"
-read_count: 56533
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 57761
 ---
 # (수정) 통합 플랫폼 전환에 따른 검색광고 리포트 변경 사항 안내
 

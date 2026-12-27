@@ -1,12 +1,12 @@
 ---
 title: "2026년 10월 세무일자의 세금계산서 발행일 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 35097
 source: "https://ads.naver.com/notice/35097"
 registered: "2026-10-29"
-updated: "2026-10-29"
-modified_at: "2026-10-29T11:00:00"
-read_count: 2448
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 3427
 ---
 # 2026년 10월 세무일자의 세금계산서 발행일 안내
 

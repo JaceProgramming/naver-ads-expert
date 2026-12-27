@@ -1,12 +1,12 @@
 ---
 title: "2026년 상반기, 네이버 광고플랫폼이 하나의 플랫폼으로 통합됩니다."
-category: "공통"
+category: "(미분류)"
 notice_id: 28754
 source: "https://ads.naver.com/notice/28754"
 registered: "2026-01-09"
-updated: "2026-01-09"
-modified_at: "2026-01-09T15:00:00"
-read_count: 29118
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 29630
 ---
 # 2026년 상반기, 네이버 광고플랫폼이 하나의 플랫폼으로 통합됩니다.
 

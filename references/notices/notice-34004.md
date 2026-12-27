@@ -1,12 +1,12 @@
 ---
 title: "[쇼핑검색광고/ADVoost 쇼핑] 광고 노출 위치 및 개수 최적화 실적용 안내 (지면 확대)"
-category: "공통"
+category: "(미분류)"
 notice_id: 34004
 source: "https://ads.naver.com/notice/34004"
 registered: "2026-09-03"
-updated: "2026-10-02"
-modified_at: "2026-10-02T17:22:50"
-read_count: 8857
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 10120
 ---
 # [쇼핑검색광고/ADVoost 쇼핑] 광고 노출 위치 및 개수 최적화 실적용 안내 (지면 확대)
 

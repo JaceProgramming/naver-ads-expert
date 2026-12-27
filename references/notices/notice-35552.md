@@ -1,12 +1,12 @@
 ---
 title: "쇼핑 서비스 안정화 점검에 따른 네이버 광고 영향 안내 (11/21)"
-category: "공통"
+category: "(미분류)"
 notice_id: 35552
 source: "https://ads.naver.com/notice/35552"
 registered: "2026-11-17"
-updated: "2026-11-17"
-modified_at: "2026-11-17T17:00:00"
-read_count: 4704
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 6370
 ---
 # 쇼핑 서비스 안정화 점검에 따른 네이버 광고 영향 안내 (11/21)
 

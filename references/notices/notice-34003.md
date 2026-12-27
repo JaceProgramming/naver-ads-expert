@@ -1,12 +1,12 @@
 ---
 title: "이제 모바일에서 검색광고와 디스플레이 광고를 함께 관리하세요."
-category: "공통"
+category: "(미분류)"
 notice_id: 34003
 source: "https://ads.naver.com/notice/34003"
 registered: "2026-09-04"
-updated: "2026-09-04"
-modified_at: "2026-09-04T13:00:00"
-read_count: 4999
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 6221
 ---
 # 이제 모바일에서 검색광고와 디스플레이 광고를 함께 관리하세요.
 

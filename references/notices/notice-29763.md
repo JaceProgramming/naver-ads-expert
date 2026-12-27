@@ -1,12 +1,12 @@
 ---
 title: "(수정) 새로워진 네이버 광고플랫폼이 2026년 3월 찾아옵니다."
-category: "공통"
+category: "(미분류)"
 notice_id: 29763
 source: "https://ads.naver.com/notice/29763"
 registered: "2026-03-12"
-updated: "2026-04-06"
-modified_at: "2026-04-06T18:59:08"
-read_count: 48013
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 48965
 ---
 # (수정) 새로워진 네이버 광고플랫폼이 2026년 3월 찾아옵니다.
 

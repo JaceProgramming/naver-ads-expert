@@ -1,12 +1,12 @@
 ---
 title: "(수정3) 쇼핑검색광고 신규 지표 '클릭 기대지수' 도입 및 기존 품질지수 종료 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 34974
 source: "https://ads.naver.com/notice/34974"
 registered: "2026-12-02"
-updated: "2026-12-02"
-modified_at: "2026-12-02T15:58:46"
-read_count: 31320
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 36209
 ---
 # (수정3) 쇼핑검색광고 신규 지표 '클릭 기대지수' 도입 및 기존 품질지수 종료 안내
 

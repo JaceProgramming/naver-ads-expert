@@ -1,12 +1,12 @@
 ---
 title: "(수정) [ADVoost 쇼핑/쇼핑검색광고] 네이버플러스 스토어 검색결과 및 모바일 통합검색 '멤버십 혜택 블록' 신규 광고 영역 노출 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 35672
 source: "https://ads.naver.com/notice/35672"
 registered: "2026-12-10"
-updated: "2026-12-10"
-modified_at: "2026-12-10T09:20:46"
-read_count: 8569
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 18214
 ---
 # (수정) [ADVoost 쇼핑/쇼핑검색광고] 네이버플러스 스토어 검색결과 및 모바일 통합검색 '멤버십 혜택 블록' 신규 광고 영역 노출 안내
 

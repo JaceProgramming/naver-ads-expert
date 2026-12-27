@@ -1,12 +1,12 @@
 ---
 title: "파워링크 파비콘 UI 변경 테스트 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 35996
 source: "https://ads.naver.com/notice/35996"
 registered: "2026-12-10"
-updated: "2026-12-10"
-modified_at: "2026-12-10T17:00:00"
-read_count: 1022
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 6361
 ---
 # 파워링크 파비콘 UI 변경 테스트 안내
 
@@ -34,7 +34,7 @@ read_count: 1022
 
 **■ 테스트 내용**
 
-\- 스마트 스토어/브랜드 스토어의 파비콘 이미지가 변경됩니다.
+\- 스마트스토어/브랜드 스토어의 파비콘 이미지가 변경됩니다.
 
 **■ 주의사항**
 

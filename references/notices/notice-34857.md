@@ -1,12 +1,12 @@
 ---
 title: "[ADVoost 쇼핑/쇼핑검색광고] 네이버 PC 메인 쇼핑블록 'N+스토어 혜택' 탭 변경 운영 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 34857
 source: "https://ads.naver.com/notice/34857"
 registered: "2026-10-19"
-updated: "2026-10-21"
-modified_at: "2026-10-21T18:19:11"
-read_count: 5800
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 6966
 ---
 # [ADVoost 쇼핑/쇼핑검색광고] 네이버 PC 메인 쇼핑블록 'N+스토어 혜택' 탭 변경 운영 안내
 

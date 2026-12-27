@@ -1,12 +1,12 @@
 ---
 title: "네이버 스퀘어 역삼·부산·광주와 종로 스튜디오 운영 종료 및 이후 이용 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 35454
 source: "https://ads.naver.com/notice/35454"
 registered: "2026-11-16"
-updated: "2026-11-16"
-modified_at: "2026-11-16T11:00:00"
-read_count: 3072
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 4579
 ---
 # 네이버 스퀘어 역삼·부산·광주와 종로 스튜디오 운영 종료 및 이후 이용 안내
 

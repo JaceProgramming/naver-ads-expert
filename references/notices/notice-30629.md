@@ -1,12 +1,12 @@
 ---
 title: "2026년 4월 신용카드 무이자 할부 혜택"
-category: "공통"
+category: "(미분류)"
 notice_id: 30629
 source: "https://ads.naver.com/notice/30629"
 registered: "2026-03-31"
-updated: "2026-04-30"
-modified_at: "2026-04-30T11:32:14"
-read_count: 5483
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 5685
 ---
 # 2026년 4월 신용카드 무이자 할부 혜택
 

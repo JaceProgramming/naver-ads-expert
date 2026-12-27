@@ -1,12 +1,12 @@
 ---
 title: "(수정) [쇼핑검색광고/ADVoost 쇼핑] 네이버 알림 지면 노출 확대"
-category: "공통"
+category: "(미분류)"
 notice_id: 35612
 source: "https://ads.naver.com/notice/35612"
 registered: "2026-11-20"
-updated: "2026-11-25"
-modified_at: "2026-11-25T10:35:03"
-read_count: 7706
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 9379
 ---
 # (수정) [쇼핑검색광고/ADVoost 쇼핑] 네이버 알림 지면 노출 확대
 

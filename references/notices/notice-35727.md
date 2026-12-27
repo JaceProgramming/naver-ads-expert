@@ -1,12 +1,12 @@
 ---
 title: "2026년 11월 세무일자의 세금계산서 발행일 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 35727
 source: "https://ads.naver.com/notice/35727"
 registered: "2026-11-27"
-updated: "2026-11-27"
-modified_at: "2026-11-27T17:00:00"
-read_count: 2652
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 4092
 ---
 # 2026년 11월 세무일자의 세금계산서 발행일 안내
 

@@ -1,12 +1,12 @@
 ---
 title: "[쇼핑검색광고/ADVoost 쇼핑] 광고 노출 위치 및 개수 최적화 실적용 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 33335
 source: "https://ads.naver.com/notice/33335"
 registered: "2026-08-06"
-updated: "2026-08-21"
-modified_at: "2026-08-21T17:25:21"
-read_count: 11727
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 12740
 ---
 # [쇼핑검색광고/ADVoost 쇼핑] 광고 노출 위치 및 개수 최적화 실적용 안내
 

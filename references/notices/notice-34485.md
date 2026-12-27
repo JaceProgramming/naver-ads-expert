@@ -1,12 +1,12 @@
 ---
 title: "2026년 9월 세무일자의 세금계산서 발행일 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 34485
 source: "https://ads.naver.com/notice/34485"
 registered: "2026-09-30"
-updated: "2026-09-30"
-modified_at: "2026-09-30T18:00:00"
-read_count: 2879
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 4122
 ---
 # 2026년 9월 세무일자의 세금계산서 발행일 안내
 

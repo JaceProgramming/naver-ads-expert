@@ -1,12 +1,12 @@
 ---
 title: "ADVoost 쇼핑 및 쇼핑검색광고 블로그 본문 지면 노출 테스트 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 32334
 source: "https://ads.naver.com/notice/32334"
 registered: "2026-06-18"
-updated: "2026-06-18"
-modified_at: "2026-06-18T18:31:29"
-read_count: 5841
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 6328
 ---
 # ADVoost 쇼핑 및 쇼핑검색광고 블로그 본문 지면 노출 테스트 안내
 

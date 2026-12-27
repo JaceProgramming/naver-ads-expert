@@ -1,12 +1,12 @@
 ---
 title: "쇼핑 고객 확장 캠페인 내 다이내믹 소재 UI 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 34972
 source: "https://ads.naver.com/notice/34972"
 registered: "2026-10-23"
-updated: "2026-10-23"
-modified_at: "2026-10-23T17:00:00"
-read_count: 5678
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 7438
 ---
 # 쇼핑 고객 확장 캠페인 내 다이내믹 소재 UI 안내
 

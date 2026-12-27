@@ -1,12 +1,12 @@
 ---
 title: "(수정) [쇼핑검색광고/ADVoost 쇼핑] 모바일 통합검색 쇼핑 컬렉션 개선 및 신규 광고 영역 노출 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 33795
 source: "https://ads.naver.com/notice/33795"
 registered: "2026-09-08"
-updated: "2026-09-08"
-modified_at: "2026-09-08T18:14:06"
-read_count: 12922
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 14163
 ---
 # (수정) [쇼핑검색광고/ADVoost 쇼핑] 모바일 통합검색 쇼핑 컬렉션 개선 및 신규 광고 영역 노출 안내
 

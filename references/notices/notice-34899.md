@@ -1,12 +1,12 @@
 ---
 title: "파워컨텐츠 구매 가능 키워드 확대 안내 (10/29)"
-category: "공통"
+category: "(미분류)"
 notice_id: 34899
 source: "https://ads.naver.com/notice/34899"
 registered: "2026-10-22"
-updated: "2026-10-22"
-modified_at: "2026-10-22T17:00:00"
-read_count: 5650
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 7127
 ---
 # 파워컨텐츠 구매 가능 키워드 확대 안내 (10/29)
 

@@ -1,12 +1,12 @@
 ---
 title: "[쇼핑검색광고/ADVoost 쇼핑] 광고 노출 위치 및 개수 최적화 테스트 안내 (지면 확대)"
-category: "공통"
+category: "(미분류)"
 notice_id: 33621
 source: "https://ads.naver.com/notice/33621"
 registered: "2026-08-20"
-updated: "2026-08-21"
-modified_at: "2026-08-21T17:19:03"
-read_count: 7605
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 8514
 ---
 # [쇼핑검색광고/ADVoost 쇼핑] 광고 노출 위치 및 개수 최적화 테스트 안내 (지면 확대)
 

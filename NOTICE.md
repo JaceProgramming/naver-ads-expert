@@ -4,8 +4,8 @@
 
 이 저장소의 두 폴더는 네이버애즈(N Ads, 구 네이버 광고주센터)의 공개 문서를 Markdown 으로 변환한 것입니다.
 
-- `references/faq/` 아래 1182개 문서 — **네이버애즈 도움말** (<https://ads.naver.com/help/faq>)
-- `references/notices/` 아래 311개 문서 — **네이버애즈 공지사항** (<https://ads.naver.com/notice>), 수집일 기준 최근 1년 등록분과 고정 공지
+- `references/faq/` 아래 1188개 문서 — **네이버애즈 도움말** (<https://ads.naver.com/help/faq>)
+- `references/notices/` 아래 310개 문서 — **네이버애즈 공지사항** (<https://ads.naver.com/notice>), 수집일 기준 최근 1년 등록분과 고정 공지
 
 공통 사항:
 
@@ -17,7 +17,7 @@
   이미지 파일 자체는 이 저장소에 포함되어 있지 않습니다.
 - 도움말 중 365건은 제목에 `[AI작성]` 이 붙어 있습니다. 네이버 쪽에서 AI 로 작성해 게시한 도움말이며,
   이 표기 역시 네이버 원문 그대로입니다.
-- 수집 시점: 2026년 12월 11일. 이후 원문이 변경되었을 수 있으므로,
+- 수집 시점: 2026년 12월 27일. 이후 원문이 변경되었을 수 있으므로,
   **정확한 최신 내용은 항상 `source` 의 원문을 확인하십시오.**
 
 재배포 목적은 AI 에이전트가 오프라인에서 정확한 근거 자료를 참조하도록 하는 것입니다.
@@ -56,15 +56,15 @@ NAVER, 네이버, 네이버애즈, N Ads, 네이버광고주센터, 파워링크
 
 Two folders in this repository are Markdown conversions of publicly available NAVER Ads (formerly NAVER Advertiser Center) pages:
 
-- `references/faq/` — 1,182 **NAVER Ads Help** articles (<https://ads.naver.com/help/faq>)
-- `references/notices/` — 311 **NAVER Ads notices** (<https://ads.naver.com/notice>) posted within one year of collection, plus pinned notices
+- `references/faq/` — 1,188 **NAVER Ads Help** articles (<https://ads.naver.com/help/faq>)
+- `references/notices/` — 310 **NAVER Ads notices** (<https://ads.naver.com/notice>) posted within one year of collection, plus pinned notices
 
 - **Copyright: NAVER Corporation**
 - This repository is **not** affiliated with, endorsed by, or approved by NAVER Corporation.
 - Document bodies are unmodified — only HTML-to-Markdown format conversion was applied.
 - Images are **not** redistributed; documents reference NAVER's original image URLs.
 - Each file preserves the original URL (`source`) and NAVER's stated dates in its front matter.
-  Snapshot taken 11 December 2026 — always verify against the `source` URL.
+  Snapshot taken 27 December 2026 — always verify against the `source` URL.
 - 365 help articles carry an `[AI작성]` ("AI-written") prefix in their titles. That label is NAVER's
   own, applied to help articles NAVER generated with AI.
 

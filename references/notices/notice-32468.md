@@ -1,12 +1,12 @@
 ---
 title: "[쇼핑검색광고/ADVoost 쇼핑] 네이버 메인 쇼핑판, 네이버플러스 스토어 홈 광고 노출 안내 "
-category: "공통"
+category: "(미분류)"
 notice_id: 32468
 source: "https://ads.naver.com/notice/32468"
 registered: "2026-06-26"
-updated: "2026-06-26"
-modified_at: "2026-06-26T11:29:55"
-read_count: 11270
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 11924
 ---
 # [쇼핑검색광고/ADVoost 쇼핑] 네이버 메인 쇼핑판, 네이버플러스 스토어 홈 광고 노출 안내 
 

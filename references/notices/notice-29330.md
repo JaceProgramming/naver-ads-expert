@@ -1,12 +1,12 @@
 ---
 title: "2026년 1월 세무일자의 세금계산서 발행일 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 29330
 source: "https://ads.naver.com/notice/29330"
 registered: "2026-01-30"
-updated: "2026-01-30"
-modified_at: "2026-01-30T10:00:00"
-read_count: 7874
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 8110
 ---
 # 2026년 1월 세무일자의 세금계산서 발행일 안내
 

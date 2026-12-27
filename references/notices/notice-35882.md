@@ -1,12 +1,12 @@
 ---
 title: "네이버페이 시스템 점검에 따른 네이버 광고 영향 안내 (12/5)"
-category: "공통"
+category: "(미분류)"
 notice_id: 35882
 source: "https://ads.naver.com/notice/35882"
 registered: "2026-12-03"
-updated: "2026-12-03"
-modified_at: "2026-12-03T16:00:00"
-read_count: 3473
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 5976
 ---
 # 네이버페이 시스템 점검에 따른 네이버 광고 영향 안내 (12/5)
 

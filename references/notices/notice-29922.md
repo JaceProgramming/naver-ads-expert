@@ -1,12 +1,12 @@
 ---
 title: "2026년 2월 세무일자의 세금계산서 발행일 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 29922
 source: "https://ads.naver.com/notice/29922"
 registered: "2026-02-27"
-updated: "2026-02-27"
-modified_at: "2026-02-27T14:00:00"
-read_count: 8688
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 8962
 ---
 # 2026년 2월 세무일자의 세금계산서 발행일 안내
 

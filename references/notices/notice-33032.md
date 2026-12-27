@@ -1,12 +1,12 @@
 ---
 title: "ADVoost 쇼핑·쇼핑검색광고 일부 지면 할인율 정보 일시 미노출 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 33032
 source: "https://ads.naver.com/notice/33032"
 registered: "2026-07-22"
-updated: "2026-07-31"
-modified_at: "2026-07-31T10:14:38"
-read_count: 4614
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 5253
 ---
 # ADVoost 쇼핑·쇼핑검색광고 일부 지면 할인율 정보 일시 미노출 안내
 

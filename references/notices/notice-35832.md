@@ -1,12 +1,12 @@
 ---
 title: "2단계 인증 설정 안내드립니다."
-category: "공통"
+category: "(미분류)"
 notice_id: 35832
 source: "https://ads.naver.com/notice/35832"
 registered: "2026-12-02"
-updated: "2026-12-02"
-modified_at: "2026-12-02T14:00:00"
-read_count: 2483
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 3997
 ---
 # 2단계 인증 설정 안내드립니다.
 

@@ -1,12 +1,12 @@
 ---
 title: "(수정) [안내] 네이버애즈 개인정보 안전성 확보조치 기준 적용 화면 추가 안내 (2026년 11월 26일 적용 예정)"
-category: "공통"
+category: "(미분류)"
 notice_id: 35505
 source: "https://ads.naver.com/notice/35505"
 registered: "2026-11-20"
-updated: "2026-11-20"
-modified_at: "2026-11-20T16:41:26"
-read_count: 5080
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 6453
 ---
 # (수정) [안내] 네이버애즈 개인정보 안전성 확보조치 기준 적용 화면 추가 안내 (2026년 11월 26일 적용 예정)
 

@@ -1,12 +1,12 @@
 ---
 title: "2026년 5월 세무일자의 세금계산서 발행일 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 31879
 source: "https://ads.naver.com/notice/31879"
 registered: "2026-05-29"
-updated: "2026-05-29"
-modified_at: "2026-05-29T17:19:44"
-read_count: 1994
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 2237
 ---
 # 2026년 5월 세무일자의 세금계산서 발행일 안내
 

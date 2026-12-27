@@ -1,12 +1,12 @@
 ---
 title: "네이버 광고주센터 이용약관 및 운영정책 개정 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 30322
 source: "https://ads.naver.com/notice/30322"
 registered: "2026-03-16"
-updated: "2026-03-16"
-modified_at: "2026-03-16T17:00:00"
-read_count: 10841
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 11197
 attachments: ["{\"attachmentName\":\"네이버 광고주센터 운영정책(26.03.30).pdf\",\"attachmentPath\":\"attach/20260316/7fdb160653664aa89a89d2a2b5d46c9830).pdf\",\"id\":453}", "{\"attachmentName\":\"네이버 광고주센터 이용약관(26.03.30).pdf\",\"attachmentPath\":\"attach/20260316/fd8f396b4427411d9cb4ad6d9599236430).pdf\",\"id\":454}"]
 ---
 # 네이버 광고주센터 이용약관 및 운영정책 개정 안내

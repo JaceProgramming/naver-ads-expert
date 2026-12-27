@@ -1,12 +1,12 @@
 ---
 title: "[안내] 광고주센터 개인정보 안전성 확보조치 기준 적용 안내 (2026년 10월 28일 적용)"
-category: "공통"
+category: "(미분류)"
 notice_id: 35149
 source: "https://ads.naver.com/notice/35149"
 registered: "2026-10-30"
-updated: "2026-11-03"
-modified_at: "2026-11-03T17:37:20"
-read_count: 4198
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 5175
 ---
 # [안내] 광고주센터 개인정보 안전성 확보조치 기준 적용 안내 (2026년 10월 28일 적용)
 

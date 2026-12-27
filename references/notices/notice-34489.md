@@ -1,12 +1,12 @@
 ---
 title: "2026년 3분기 부가세 신고 관련 세금계산서 마감 일정 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 34489
 source: "https://ads.naver.com/notice/34489"
 registered: "2026-10-01"
-updated: "2026-10-06"
-modified_at: "2026-10-06T09:26:45"
-read_count: 3353
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 4763
 ---
 # 2026년 3분기 부가세 신고 관련 세금계산서 마감 일정 안내
 

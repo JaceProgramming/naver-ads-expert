@@ -1,12 +1,12 @@
 ---
 title: "(수정) 네이버 광고주센터가 11월 4일 네이버애즈(N Ads)로 새롭게 시작합니다"
-category: "공통"
+category: "(미분류)"
 notice_id: 34943
 source: "https://ads.naver.com/notice/34943"
 registered: "2026-10-22"
-updated: "2026-12-11"
-modified_at: "2026-12-11T09:56:44"
-read_count: 41990
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 44701
 ---
 # (수정) 네이버 광고주센터가 11월 4일 네이버애즈(N Ads)로 새롭게 시작합니다
 

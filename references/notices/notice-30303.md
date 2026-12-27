@@ -1,12 +1,12 @@
 ---
 title: "새로워진 네이버 광고플랫폼의 변경, 삭제되는 스펙 안내 드립니다. "
-category: "공통"
+category: "(미분류)"
 notice_id: 30303
 source: "https://ads.naver.com/notice/30303"
 registered: "2026-03-18"
-updated: "2026-03-31"
-modified_at: "2026-03-31T01:39:11"
-read_count: 37661
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 38755
 ---
 # 새로워진 네이버 광고플랫폼의 변경, 삭제되는 스펙 안내 드립니다. 
 

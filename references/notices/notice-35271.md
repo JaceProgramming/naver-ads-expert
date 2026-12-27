@@ -1,12 +1,12 @@
 ---
 title: "(수정) 파워링크 '문구 생성' 테스트 및 설정 기능 제공 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 35271
 source: "https://ads.naver.com/notice/35271"
 registered: "2026-11-04"
-updated: "2026-11-24"
-modified_at: "2026-11-24T10:21:35"
-read_count: 11003
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 13388
 ---
 # (수정) 파워링크 '문구 생성' 테스트 및 설정 기능 제공 안내
 

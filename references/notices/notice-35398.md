@@ -1,12 +1,12 @@
 ---
 title: "네이버 예약・주문 시스템 점검 안내 (11/13)"
-category: "공통"
+category: "(미분류)"
 notice_id: 35398
 source: "https://ads.naver.com/notice/35398"
 registered: "2026-11-11"
-updated: "2026-11-11"
-modified_at: "2026-11-11T10:00:00"
-read_count: 3020
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 4149
 ---
 # 네이버 예약・주문 시스템 점검 안내 (11/13)
 

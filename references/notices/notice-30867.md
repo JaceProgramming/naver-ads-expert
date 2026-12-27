@@ -1,12 +1,12 @@
 ---
 title: "[복구완료] 리포트 전환매출액 지표 일부 누락 (4/3~4/6)"
-category: "공통"
+category: "(미분류)"
 notice_id: 30867
 source: "https://ads.naver.com/notice/30867"
 registered: "2026-04-10"
-updated: "2026-04-15"
-modified_at: "2026-04-15T16:31:57"
-read_count: 5028
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 5274
 ---
 # [복구완료] 리포트 전환매출액 지표 일부 누락 (4/3~4/6)
 

@@ -1,12 +1,12 @@
 ---
 title: "[쇼핑검색광고/ADVoost 쇼핑] 모바일 통합검색 쇼핑 컬렉션 개선 테스트 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 33965
 source: "https://ads.naver.com/notice/33965"
 registered: "2026-09-04"
-updated: "2026-10-02"
-modified_at: "2026-10-02T17:23:41"
-read_count: 4978
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 5890
 ---
 # [쇼핑검색광고/ADVoost 쇼핑] 모바일 통합검색 쇼핑 컬렉션 개선 테스트 안내
 

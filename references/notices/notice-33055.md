@@ -1,12 +1,12 @@
 ---
 title: "광고 운영 중 궁금증, 이제 '네이버 광고 AI챗봇'에게 물어보세요."
-category: "공통"
+category: "(미분류)"
 notice_id: 33055
 source: "https://ads.naver.com/notice/33055"
 registered: "2026-07-24"
-updated: "2026-07-31"
-modified_at: "2026-07-31T10:11:56"
-read_count: 5613
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 6265
 ---
 # 광고 운영 중 궁금증, 이제 '네이버 광고 AI챗봇'에게 물어보세요.
 

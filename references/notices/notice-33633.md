@@ -1,12 +1,12 @@
 ---
 title: "[쇼핑검색광고/ADVoost 쇼핑] 네이버 PC 메인 쇼핑블록 'N+스토어 혜택' 탭 광고 노출 확대 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 33633
 source: "https://ads.naver.com/notice/33633"
 registered: "2026-08-19"
-updated: "2026-08-21"
-modified_at: "2026-08-21T17:18:20"
-read_count: 6052
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 6923
 ---
 # [쇼핑검색광고/ADVoost 쇼핑] 네이버 PC 메인 쇼핑블록 'N+스토어 혜택' 탭 광고 노출 확대 안내
 

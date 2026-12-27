@@ -1,12 +1,12 @@
 ---
 title: "[안내] 비즈머니 충전내역 1회 조회 가능 최대 기간 변경"
-category: "공통"
+category: "(미분류)"
 notice_id: 30801
 source: "https://ads.naver.com/notice/30801"
 registered: "2026-04-07"
-updated: "2026-04-07"
-modified_at: "2026-04-07T11:10:59"
-read_count: 3272
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 3533
 ---
 # [안내] 비즈머니 충전내역 1회 조회 가능 최대 기간 변경
 

@@ -1,12 +1,12 @@
 ---
 title: "(수정3) 광고주 성장 프로그램 > 첫 광고비 지원 변경 안내 (5/7)"
-category: "공통"
+category: "(미분류)"
 notice_id: 30385
 source: "https://ads.naver.com/notice/30385"
 registered: "2026-09-11"
-updated: "2026-09-11"
-modified_at: "2026-09-11T09:54:56"
-read_count: 95471
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 100073
 ---
 # (수정3) 광고주 성장 프로그램 > 첫 광고비 지원 변경 안내 (5/7)
 

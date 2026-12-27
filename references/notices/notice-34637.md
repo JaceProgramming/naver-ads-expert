@@ -1,12 +1,12 @@
 ---
 title: "(11/6 수정) 주류 광고 경고문구 표기 기준 변경 안내 (2026년 11월 9일 시행)"
-category: "공통"
+category: "(미분류)"
 notice_id: 34637
 source: "https://ads.naver.com/notice/34637"
 registered: "2026-11-06"
-updated: "2026-11-06"
-modified_at: "2026-11-06T15:18:52"
-read_count: 8285
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 9632
 ---
 # (11/6 수정) 주류 광고 경고문구 표기 기준 변경 안내 (2026년 11월 9일 시행)
 

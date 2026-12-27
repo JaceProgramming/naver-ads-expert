@@ -1,12 +1,12 @@
 ---
 title: "(수정) 26년 3월, 변화하는 네이버 광고플랫폼의 주요 기능을 소개합니다."
-category: "공통"
+category: "(미분류)"
 notice_id: 30459
 source: "https://ads.naver.com/notice/30459"
 registered: "2026-03-23"
-updated: "2026-06-02"
-modified_at: "2026-06-02T10:03:24"
-read_count: 94924
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 96037
 ---
 # (수정) 26년 3월, 변화하는 네이버 광고플랫폼의 주요 기능을 소개합니다.
 

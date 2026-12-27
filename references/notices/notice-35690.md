@@ -1,12 +1,12 @@
 ---
 title: "[ADVoost 쇼핑] 통합검색 AI 브리핑 관련 상품 영역 노출 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 35690
 source: "https://ads.naver.com/notice/35690"
 registered: "2026-11-26"
-updated: "2026-11-26"
-modified_at: "2026-11-26T17:00:00"
-read_count: 12755
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 16393
 ---
 # [ADVoost 쇼핑] 통합검색 AI 브리핑 관련 상품 영역 노출 안내
 

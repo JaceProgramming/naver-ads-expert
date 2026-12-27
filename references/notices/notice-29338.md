@@ -1,12 +1,12 @@
 ---
 title: "2026년 2월 신용카드 무이자 할부 혜택"
-category: "공통"
+category: "(미분류)"
 notice_id: 29338
 source: "https://ads.naver.com/notice/29338"
 registered: "2026-01-30"
-updated: "2026-01-30"
-modified_at: "2026-01-30T14:07:02"
-read_count: 8241
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 8469
 ---
 # 2026년 2월 신용카드 무이자 할부 혜택
 

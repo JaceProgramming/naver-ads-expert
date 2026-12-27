@@ -1,12 +1,12 @@
 ---
 title: "[안내] 광고비 소진액 조회 방식에 따른 합계 금액 표시 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 33302
 source: "https://ads.naver.com/notice/33302"
 registered: "2026-08-03"
-updated: "2026-08-04"
-modified_at: "2026-08-04T09:26:07"
-read_count: 4641
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 5441
 ---
 # [안내] 광고비 소진액 조회 방식에 따른 합계 금액 표시 안내
 

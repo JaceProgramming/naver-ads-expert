@@ -1,12 +1,12 @@
 ---
 title: "검색광고 '반응수' 지표 제공 종료 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 35877
 source: "https://ads.naver.com/notice/35877"
 registered: "2026-12-04"
-updated: "2026-12-07"
-modified_at: "2026-12-07T13:07:48"
-read_count: 3872
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 8185
 ---
 # 검색광고 '반응수' 지표 제공 종료 안내
 

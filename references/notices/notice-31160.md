@@ -1,12 +1,12 @@
 ---
 title: "AI 브리핑 지면 광고 노출 테스트 진행 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 31160
 source: "https://ads.naver.com/notice/31160"
 registered: "2026-04-30"
-updated: "2026-04-30"
-modified_at: "2026-04-30T17:00:00"
-read_count: 29098
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 30045
 ---
 # AI 브리핑 지면 광고 노출 테스트 진행 안내
 

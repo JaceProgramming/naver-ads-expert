@@ -1,12 +1,12 @@
 ---
 title: "2026년 9월 신용카드 무이자 할부 혜택"
-category: "공통"
+category: "(미분류)"
 notice_id: 33862
 source: "https://ads.naver.com/notice/33862"
 registered: "2026-08-31"
-updated: "2026-08-31"
-modified_at: "2026-08-31T10:14:20"
-read_count: 2679
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 3394
 ---
 # 2026년 9월 신용카드 무이자 할부 혜택
 

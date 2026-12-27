@@ -1,12 +1,12 @@
 ---
 title: "비즈머니 충전하기가 더 편리해집니다."
-category: "공통"
+category: "(미분류)"
 notice_id: 33665
 source: "https://ads.naver.com/notice/33665"
 registered: "2026-08-21"
-updated: "2026-08-21"
-modified_at: "2026-08-21T17:05:04"
-read_count: 3395
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 4176
 ---
 # 비즈머니 충전하기가 더 편리해집니다.
 

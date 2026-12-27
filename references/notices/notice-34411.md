@@ -1,12 +1,12 @@
 ---
 title: "[안내] 성인 관련 제품 광고 집행 기준 변경 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 34411
 source: "https://ads.naver.com/notice/34411"
 registered: "2026-09-23"
-updated: "2026-10-02"
-modified_at: "2026-10-02T09:49:25"
-read_count: 4629
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 5811
 ---
 # [안내] 성인 관련 제품 광고 집행 기준 변경 안내
 

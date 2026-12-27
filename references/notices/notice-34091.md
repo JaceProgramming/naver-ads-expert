@@ -1,12 +1,12 @@
 ---
 title: "(수정3) [쇼핑검색광고/ADVoost 쇼핑] 모바일 통합검색 쇼핑 컬렉션 전체 상품 노출 개수 최적화 테스트 안내 (3차 테스트 일정 연장)"
-category: "공통"
+category: "(미분류)"
 notice_id: 34091
 source: "https://ads.naver.com/notice/34091"
 registered: "2026-11-03"
-updated: "2026-11-03"
-modified_at: "2026-11-03T17:29:04"
-read_count: 16021
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 17412
 ---
 # (수정3) [쇼핑검색광고/ADVoost 쇼핑] 모바일 통합검색 쇼핑 컬렉션 전체 상품 노출 개수 최적화 테스트 안내 (3차 테스트 일정 연장)
 

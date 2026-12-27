@@ -1,12 +1,12 @@
 ---
 title: "2025년 12월 세무일자의 세금계산서 발행일 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 28601
 source: "https://ads.naver.com/notice/28601"
 registered: "2026-01-02"
-updated: "2026-01-02"
-modified_at: "2026-01-02T11:45:40"
-read_count: 8401
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 8638
 ---
 # 2025년 12월 세무일자의 세금계산서 발행일 안내
 

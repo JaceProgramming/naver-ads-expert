@@ -1,12 +1,12 @@
 ---
 title: "(수정) 전라남도, 광주광역시, 인천광역시 지역체계 변경에 따른 광고주 대응 방안 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 32394
 source: "https://ads.naver.com/notice/32394"
 registered: "2026-06-30"
-updated: "2026-07-01"
-modified_at: "2026-07-01T11:37:36"
-read_count: 5965
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 6538
 ---
 # (수정) 전라남도, 광주광역시, 인천광역시 지역체계 변경에 따른 광고주 대응 방안 안내
 

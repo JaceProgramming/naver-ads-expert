@@ -1,12 +1,12 @@
 ---
 title: "플레이스광고 음식점 업종 목록형 업체 검색 결과 개편 테스트 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 34897
 source: "https://ads.naver.com/notice/34897"
 registered: "2026-10-22"
-updated: "2026-10-22"
-modified_at: "2026-10-22T17:00:00"
-read_count: 5933
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 7529
 ---
 # 플레이스광고 음식점 업종 목록형 업체 검색 결과 개편 테스트 안내
 

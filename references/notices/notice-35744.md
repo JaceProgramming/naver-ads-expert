@@ -1,12 +1,12 @@
 ---
 title: "(수정) 2026년 12월 신용카드 무이자 할부 혜택"
-category: "공통"
+category: "(미분류)"
 notice_id: 35744
 source: "https://ads.naver.com/notice/35744"
 registered: "2026-11-27"
-updated: "2026-12-03"
-modified_at: "2026-12-03T16:04:47"
-read_count: 2880
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 4915
 ---
 # (수정) 2026년 12월 신용카드 무이자 할부 혜택
 

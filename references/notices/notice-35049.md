@@ -1,12 +1,12 @@
 ---
 title: "파워링크 UI 변경 테스트 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 35049
 source: "https://ads.naver.com/notice/35049"
 registered: "2026-10-29"
-updated: "2026-10-29"
-modified_at: "2026-10-29T14:00:00"
-read_count: 5026
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 6229
 ---
 # 파워링크 UI 변경 테스트 안내
 

@@ -1,12 +1,12 @@
 ---
 title: "[ADVoost 쇼핑/쇼핑검색광고] 네이버플러스 스토어 마이쇼핑 홈·주문/배송내역 쇼핑추천광고 신규 노출 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 35679
 source: "https://ads.naver.com/notice/35679"
 registered: "2026-12-02"
-updated: "2026-12-02"
-modified_at: "2026-12-02T17:00:00"
-read_count: 4103
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 6432
 ---
 # [ADVoost 쇼핑/쇼핑검색광고] 네이버플러스 스토어 마이쇼핑 홈·주문/배송내역 쇼핑추천광고 신규 노출 안내
 

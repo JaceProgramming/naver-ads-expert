@@ -1,12 +1,12 @@
 ---
 title: "(수정) [신규 노출 영역] 네이버+ > 카페 홈 피드 디스플레이광고/쇼핑검색광고 노출 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 34386
 source: "https://ads.naver.com/notice/34386"
 registered: "2026-09-30"
-updated: "2026-09-30"
-modified_at: "2026-09-30T14:27:42"
-read_count: 7895
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 9337
 ---
 # (수정) [신규 노출 영역] 네이버+ > 카페 홈 피드 디스플레이광고/쇼핑검색광고 노출 안내
 

@@ -1,12 +1,12 @@
 ---
 title: "(수정) [쇼핑검색광고/ADVoost 쇼핑] 예산 설정을 돕는 '예산 시뮬레이터' 출시 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 35576
 source: "https://ads.naver.com/notice/35576"
 registered: "2026-11-18"
-updated: "2026-11-24"
-modified_at: "2026-11-24T10:08:20"
-read_count: 6599
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 8987
 ---
 # (수정) [쇼핑검색광고/ADVoost 쇼핑] 예산 설정을 돕는 '예산 시뮬레이터' 출시 안내
 

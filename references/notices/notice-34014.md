@@ -1,12 +1,12 @@
 ---
 title: "통합검색 선물 컬렉션 UI 변경 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 34014
 source: "https://ads.naver.com/notice/34014"
 registered: "2026-09-04"
-updated: "2026-10-02"
-modified_at: "2026-10-02T11:25:36"
-read_count: 3793
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 4649
 ---
 # 통합검색 선물 컬렉션 UI 변경 안내
 

@@ -1,12 +1,12 @@
 ---
 title: "파워컨텐츠 UX 변경 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 35660
 source: "https://ads.naver.com/notice/35660"
 registered: "2026-11-26"
-updated: "2026-11-26"
-modified_at: "2026-11-26T17:02:15"
-read_count: 10410
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 14012
 ---
 # 파워컨텐츠 UX 변경 안내
 

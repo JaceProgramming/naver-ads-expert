@@ -1,12 +1,12 @@
 ---
 title: "[쇼핑검색광고/ADVoost 쇼핑] 모바일 통합검색 쇼핑 컬렉션 개선 적용 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 34399
 source: "https://ads.naver.com/notice/34399"
 registered: "2026-09-23"
-updated: "2026-10-02"
-modified_at: "2026-10-02T09:51:12"
-read_count: 6548
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 7667
 ---
 # [쇼핑검색광고/ADVoost 쇼핑] 모바일 통합검색 쇼핑 컬렉션 개선 적용 안내
 

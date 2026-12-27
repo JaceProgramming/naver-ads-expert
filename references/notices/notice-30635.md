@@ -1,12 +1,12 @@
 ---
 title: "2026년 1분기 부가세 신고 관련 세금계산서 마감 일정 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 30635
 source: "https://ads.naver.com/notice/30635"
 registered: "2026-03-31"
-updated: "2026-07-01"
-modified_at: "2026-07-01T10:01:32"
-read_count: 5531
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 5792
 ---
 # 2026년 1분기 부가세 신고 관련 세금계산서 마감 일정 안내
 

@@ -1,12 +1,12 @@
 ---
 title: "2026년 6월 세무일자의 세금계산서 발행일 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 32549
 source: "https://ads.naver.com/notice/32549"
 registered: "2026-06-30"
-updated: "2026-06-30"
-modified_at: "2026-06-30T10:10:06"
-read_count: 1981
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 2449
 ---
 # 2026년 6월 세무일자의 세금계산서 발행일 안내
 

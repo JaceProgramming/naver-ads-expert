@@ -1,12 +1,12 @@
 ---
 title: "2025년 4분기 부가세 신고 관련 세금계산서 마감 일정 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 28639
 source: "https://ads.naver.com/notice/28639"
 registered: "2026-01-02"
-updated: "2026-07-01"
-modified_at: "2026-07-01T10:01:18"
-read_count: 9357
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 9647
 ---
 # 2025년 4분기 부가세 신고 관련 세금계산서 마감 일정 안내
 

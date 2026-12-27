@@ -1,12 +1,12 @@
 ---
 title: "플레이스광고 'ADVoost 플레이스' 스마트플레이스센터 오픈 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 34672
 source: "https://ads.naver.com/notice/34672"
 registered: "2026-10-08"
-updated: "2026-10-08"
-modified_at: "2026-10-08T17:00:00"
-read_count: 12082
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 14310
 ---
 # 플레이스광고 'ADVoost 플레이스' 스마트플레이스센터 오픈 안내
 

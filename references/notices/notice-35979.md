@@ -1,12 +1,12 @@
 ---
 title: "애즈 어시스턴트, 성과 조회부터 원인 분석·개선 제안까지 기능 확대 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 35979
 source: "https://ads.naver.com/notice/35979"
 registered: "2026-12-09"
-updated: "2026-12-11"
-modified_at: "2026-12-11T09:57:36"
-read_count: 3223
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 22845
 pinned: true
 ---
 # 애즈 어시스턴트, 성과 조회부터 원인 분석·개선 제안까지 기능 확대 안내

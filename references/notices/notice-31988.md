@@ -1,12 +1,12 @@
 ---
 title: "쇼핑검색광고를 운영 중이라면, ADVoost 쇼핑 캠페인으로 성과를 한 번 더 확장해 보세요"
-category: "공통"
+category: "(미분류)"
 notice_id: 31988
 source: "https://ads.naver.com/notice/31988"
 registered: "2026-06-02"
-updated: "2026-06-02"
-modified_at: "2026-06-02T10:30:00"
-read_count: 10807
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 11526
 ---
 # 쇼핑검색광고를 운영 중이라면, ADVoost 쇼핑 캠페인으로 성과를 한 번 더 확장해 보세요
 

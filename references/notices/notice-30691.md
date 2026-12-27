@@ -1,12 +1,12 @@
 ---
 title: "[복구완료] 기여전환(데이터기반) 지표 일부 집계지연 (3/30~4/1)"
-category: "공통"
+category: "(미분류)"
 notice_id: 30691
 source: "https://ads.naver.com/notice/30691"
 registered: "2026-04-02"
-updated: "2026-04-03"
-modified_at: "2026-04-03T12:58:00"
-read_count: 4857
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 5164
 ---
 # [복구완료] 기여전환(데이터기반) 지표 일부 집계지연 (3/30~4/1)
 

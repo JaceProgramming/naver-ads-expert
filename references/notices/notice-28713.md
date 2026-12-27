@@ -1,12 +1,12 @@
 ---
 title: "‘네이버 아이디 2단계 인증’ 설정 권장 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 28713
 source: "https://ads.naver.com/notice/28713"
 registered: "2026-01-06"
-updated: "2026-01-06"
-modified_at: "2026-01-06T17:00:00"
-read_count: 27786
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 28288
 ---
 # ‘네이버 아이디 2단계 인증’ 설정 권장 안내
 

@@ -1,12 +1,12 @@
 ---
 title: "(수정) [테스트안내] 네이버앱 메인 홈 피드 신규 광고 영역 (9/8~) > 전체 노출 적용"
-category: "공통"
+category: "(미분류)"
 notice_id: 33980
 source: "https://ads.naver.com/notice/33980"
 registered: "2026-10-01"
-updated: "2026-10-01"
-modified_at: "2026-10-01T10:40:22"
-read_count: 8388
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 9972
 ---
 # (수정) [테스트안내] 네이버앱 메인 홈 피드 신규 광고 영역 (9/8~) > 전체 노출 적용
 

@@ -1,12 +1,12 @@
 ---
 title: "(수정) 네이버 광고 시스템 점검에 따른 플랫폼 영향 안내 (7/27, 7/28, 7/30)"
-category: "공통"
+category: "(미분류)"
 notice_id: 32871
 source: "https://ads.naver.com/notice/32871"
 registered: "2026-07-23"
-updated: "2026-07-31"
-modified_at: "2026-07-31T16:38:29"
-read_count: 6451
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 7072
 ---
 # (수정) 네이버 광고 시스템 점검에 따른 플랫폼 영향 안내 (7/27, 7/28, 7/30)
 

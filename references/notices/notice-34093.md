@@ -1,12 +1,12 @@
 ---
 title: "쇼핑검색광고에서 ADVoost 쇼핑, 부스트 업까지 — 성과를 한 단계씩 넓힌 광고주 사례를 소개합니다."
-category: "공통"
+category: "(미분류)"
 notice_id: 34093
 source: "https://ads.naver.com/notice/34093"
 registered: "2026-09-08"
-updated: "2026-09-08"
-modified_at: "2026-09-08T18:43:24"
-read_count: 5125
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 6248
 ---
 # 쇼핑검색광고에서 ADVoost 쇼핑, 부스트 업까지 — 성과를 한 단계씩 넓힌 광고주 사례를 소개합니다.
 

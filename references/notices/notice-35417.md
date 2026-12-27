@@ -1,12 +1,12 @@
 ---
 title: "(수정) 파워링크 PC/모바일 파비콘 영역 UI 변경 안내 (통합검색+더보기)"
-category: "공통"
+category: "(미분류)"
 notice_id: 35417
 source: "https://ads.naver.com/notice/35417"
 registered: "2026-11-24"
-updated: "2026-11-24"
-modified_at: "2026-11-24T18:28:43"
-read_count: 8601
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 10188
 ---
 # (수정) 파워링크 PC/모바일 파비콘 영역 UI 변경 안내 (통합검색+더보기)
 

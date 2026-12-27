@@ -1,12 +1,12 @@
 ---
 title: "[복구완료] 과금 지연 오류 안내 "
-category: "공통"
+category: "(미분류)"
 notice_id: 31496
 source: "https://ads.naver.com/notice/31496"
 registered: "2026-05-11"
-updated: "2026-05-11"
-modified_at: "2026-05-11T21:07:11"
-read_count: 3529
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 3748
 ---
 # [복구완료] 과금 지연 오류 안내 
 

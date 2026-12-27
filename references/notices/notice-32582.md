@@ -1,12 +1,12 @@
 ---
 title: "2026년 2분기 부가세 신고 관련 세금계산서 마감 일정 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 32582
 source: "https://ads.naver.com/notice/32582"
 registered: "2026-07-01"
-updated: "2026-07-01"
-modified_at: "2026-07-01T15:20:59"
-read_count: 2910
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 3375
 ---
 # 2026년 2분기 부가세 신고 관련 세금계산서 마감 일정 안내
 

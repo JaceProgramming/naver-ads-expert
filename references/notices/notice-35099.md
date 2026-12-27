@@ -1,12 +1,12 @@
 ---
 title: "ADVoost Max 인사이트 '내 광고 보기' 업데이트 주기 변경 안내 "
-category: "공통"
+category: "(미분류)"
 notice_id: 35099
 source: "https://ads.naver.com/notice/35099"
 registered: "2026-11-03"
-updated: "2026-11-03"
-modified_at: "2026-11-03T17:00:00"
-read_count: 3896
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 5044
 ---
 # ADVoost Max 인사이트 '내 광고 보기' 업데이트 주기 변경 안내 
 

@@ -1,12 +1,12 @@
 ---
 title: "비즈머니 충전 기능 개선 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 32892
 source: "https://ads.naver.com/notice/32892"
 registered: "2026-07-15"
-updated: "2026-07-30"
-modified_at: "2026-07-30T14:11:31"
-read_count: 4731
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 5394
 ---
 # 비즈머니 충전 기능 개선 안내
 

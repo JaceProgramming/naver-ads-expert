@@ -1,12 +1,12 @@
 ---
 title: "쇼핑 검색 회원 시스템 점검에 따른 네이버 광고 영향 안내 (8/29 토요일)"
-category: "공통"
+category: "(미분류)"
 notice_id: 33585
 source: "https://ads.naver.com/notice/33585"
 registered: "2026-08-24"
-updated: "2026-08-24"
-modified_at: "2026-08-24T13:00:00"
-read_count: 3065
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 3808
 ---
 # 쇼핑 검색 회원 시스템 점검에 따른 네이버 광고 영향 안내 (8/29 토요일)
 

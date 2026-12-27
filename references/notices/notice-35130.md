@@ -1,12 +1,12 @@
 ---
 title: "(수정) 디스플레이 광고 일부 업종 광고 기준 변경 (완화)"
-category: "공통"
+category: "(미분류)"
 notice_id: 35130
 source: "https://ads.naver.com/notice/35130"
 registered: "2026-11-05"
-updated: "2026-11-05"
-modified_at: "2026-11-05T13:30:48"
-read_count: 6722
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 8027
 ---
 # (수정) 디스플레이 광고 일부 업종 광고 기준 변경 (완화)
 

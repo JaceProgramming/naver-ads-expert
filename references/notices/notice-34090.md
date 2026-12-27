@@ -1,12 +1,12 @@
 ---
 title: "[ADVoost 쇼핑/쇼핑검색광고] 네이버 메인 MO 쇼핑판 광고 노출 안내 "
-category: "공통"
+category: "(미분류)"
 notice_id: 34090
 source: "https://ads.naver.com/notice/34090"
 registered: "2026-09-10"
-updated: "2026-09-10"
-modified_at: "2026-09-10T17:00:00"
-read_count: 6088
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 7227
 ---
 # [ADVoost 쇼핑/쇼핑검색광고] 네이버 메인 MO 쇼핑판 광고 노출 안내 
 

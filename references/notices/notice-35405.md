@@ -1,12 +1,12 @@
 ---
 title: "[쇼핑검색광고/ADVoost 쇼핑] 모바일 통합검색 쇼핑 컬렉션 전체 상품 노출 개수 최적화 실적용 안내"
-category: "공통"
+category: "(미분류)"
 notice_id: 35405
 source: "https://ads.naver.com/notice/35405"
 registered: "2026-11-11"
-updated: "2026-11-11"
-modified_at: "2026-11-11T17:13:05"
-read_count: 5637
+updated: "2026-12-18"
+modified_at: "2026-12-18T18:38:09"
+read_count: 6892
 ---
 # [쇼핑검색광고/ADVoost 쇼핑] 모바일 통합검색 쇼핑 컬렉션 전체 상품 노출 개수 최적화 실적용 안내
 
