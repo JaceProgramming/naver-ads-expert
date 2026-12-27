@@ -7,6 +7,7 @@
 
 [![버전](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FJaceProgramming%2Fnaver-ads-expert%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=%EB%B2%84%EC%A0%84&color=1d4ed8)](CHANGELOG.md)
 [![원문 수집일](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FJaceProgramming%2Fnaver-ads-expert%2Fmain%2Freferences%2FCOLLECTED.json&query=%24.faq&label=%EC%9B%90%EB%AC%B8%20%EC%88%98%EC%A7%91%EC%9D%BC&color=1d4ed8)](CONTRIBUTING.md)
+[![날마다 원문 갱신](https://img.shields.io/github/actions/workflow/status/JaceProgramming/naver-ads-expert/daily.yml?branch=main&label=%EB%82%A0%EB%A7%88%EB%8B%A4%20%EC%9B%90%EB%AC%B8%20%EA%B0%B1%EC%8B%A0)](https://github.com/JaceProgramming/naver-ads-expert/actions/workflows/daily.yml)
 [![라이선스 MIT](https://img.shields.io/badge/%EC%BD%94%EB%93%9C-MIT-1d4ed8)](LICENSE)
 
 [English](README.en.md) · [설치](docs/install.md) · [측정 결과](docs/benchmark.md) · [변경 기록](CHANGELOG.md)
@@ -85,6 +86,7 @@ npx skills add JaceProgramming/naver-ads-expert -g
 
 ### 믿을 수 있게 해 둔 것
 
+- **날마다 새로 받아요.** 매일 아침 네이버에서 바뀐 문서만 받아 올리고, 무엇이 달라졌는지 [기록](https://github.com/JaceProgramming/naver-ads-expert/commits/main/references)이 남아요. 설치한 스킬에는 일주일에 한 번까지 새 버전으로 가요
 - **바뀐 문서에 ⚠ 를 붙여요.** 공지가 도움말보다 먼저 나와서 둘이 어긋날 때가 있어요. 그런 곳을 [따로 정리해](references/UPDATES.md) 두고, 그 문서가 걸리면 바뀐 내용을 함께 보여 줘요
 - **안내서는 기계가 대조해요.** 세팅 안내서에 적은 화면 이름 · 인용 · 숫자 288곳을 원문과 맞춰 봐요. 네이버가 문서를 고쳐서 어긋나면 검사가 실패해요
 - **오래되면 스스로 말해요.** 원문을 받은 지 7일이 넘으면 답에 "○월 ○일에 받은 문서 기준"이라고 밝혀요
