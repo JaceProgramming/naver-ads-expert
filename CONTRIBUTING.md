@@ -28,7 +28,7 @@ node tools/check-skill.mjs     # 문서 번호 · 인용 · 개수 · 화면 이
 
 기계가 못 하는 일은 `needs-review` 이슈 하나에 모입니다.
 
-- **아직 안 본 공지** — 읽고, 도움말이나 안내서와 다른 내용이면 `UPDATES.md` 에 넣습니다. 다 봤으면 `node tools/daily.mjs --reviewed` 를 돌리고 `tools/reviewed.json` 을 함께 올립니다
+- **아직 안 본 공지** — 읽고, 도움말이나 안내서와 다른 내용이면 `UPDATES.md` 에 넣습니다. 다 봤으면 `git pull` 뒤에 `node tools/daily.mjs --reviewed` 를 돌리고 `tools/reviewed.json` 을 함께 올립니다
 - **어긋난 문장 · 지난 「예정」 · 끝난 ⚠** — 지금 원문에 맞게 고칩니다. 어긋난 문장이 남아 있는 동안에는 원문만 올라가고 버전은 오르지 않습니다
 
 급할 때는 손으로 받습니다. 먼저 `git pull` 을 합니다.

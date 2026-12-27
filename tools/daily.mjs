@@ -4,7 +4,7 @@
  *
  *   node daily.mjs             받고 대조만 한다. 커밋하지 않는다 (npm run daily)
  *   node daily.mjs --commit    올려도 되면 커밋까지 한다. 푸시는 하지 않는다 (.github/workflows/daily.yml 이 쓴다)
- *   node daily.mjs --reviewed  지금 있는 공지를 모두 봤다고 reviewed.json 에 적는다. 네이버에 묻지 않는다
+ *   node daily.mjs --reviewed  지금 커밋에 있는 공지를 모두 봤다고 reviewed.json 에 적는다. 네이버에 묻지 않는다
  *
  * 판정
  *   멈춤    받기가 실패했거나, 한꺼번에 너무 많이 사라지거나 바뀌었다. 아무것도 커밋하지 않고 종료 코드 1
@@ -73,16 +73,16 @@ const snapshot = async () => Object.fromEntries(Object.entries(await readSources
 const facts = ({ fm }) => JSON.stringify({ ...fm, read_count: undefined }); // 조회수는 날마다 오른다
 const stamp = ({ fm }) => fm.modified_at || fm.updated || fm.registered;
 const link = ({ fm }) => `[${fm.title.replace(/[[\]]/g, '\\$&')}](${fm.source})`;
-const newest = (notices) => [...notices.values()].map(stamp).sort().at(-1);
-
-const before = await snapshot();
 
 if (args.includes('--reviewed')) {
-  await writeFile(REVIEWED, `${JSON.stringify({ notices: newest(before.notices) }, null, 2)}\n`);
-  console.log(`reviewed.json — ${newest(before.notices)} 까지의 공지를 모두 봤다`);
+  if (git('status', '--porcelain', '--', 'references/notices').trim()) stop('커밋하지 않은 공지가 있다. 먼저 커밋한다');
+  const commit = git('log', '-1', '--format=%H', '--', 'references/notices').trim(); // 공지가 마지막으로 바뀐 커밋 — 그 뒤의 내 커밋은 번호가 바뀌어도 된다
+  await writeFile(REVIEWED, `${JSON.stringify({ commit }, null, 2)}\n`);
+  console.log(`reviewed.json — ${commit.slice(0, 7)} 까지의 공지를 모두 봤다`);
   process.exit(0);
 }
 if (COMMIT && git('status', '--porcelain').trim()) stop('커밋하지 않은 변경이 있다. 먼저 정리한다');
+const before = await snapshot();
 
 /* ── 받기 ─────────────────────────────────────────────────────────────────── */
 
@@ -107,17 +107,18 @@ for (const k of KINDS) {
   const [was, now] = [before[k.dir], after[k.dir]];
   const gone = [...was].filter(([f]) => !now.has(f));
   k.total = now.size;
-  k.added = [...now.keys()].filter((f) => !was.has(f)).length;
-  k.changed = [...now].filter(([f, d]) => was.has(f) && (was.get(f).body !== d.body || facts(was.get(f)) !== facts(d))).length;
+  const kept = [...now].filter(([f]) => was.has(f));
+  k.added = now.size - kept.length;
+  k.changed = kept.filter(([f, d]) => was.get(f).body !== d.body).length;
+  k.dated = kept.filter(([f, d]) => was.get(f).body === d.body && facts(was.get(f)) !== facts(d)).length;
   k.expired = gone.filter(([, d]) => k.dir === 'notices' && d.fm.registered < oldest).length; // 1년이 지난 공지는 빠지는 것이 정상이다
   k.removed = gone.length - k.expired;
 
-  const bodies = [...now].filter(([f, d]) => was.has(f) && was.get(f).body !== d.body).length;
   if (k.removed > Math.min(MAX_DROP, was.size * MAX_DROP_RATE) * months) stop(`${k.name} ${k.removed}건이 한꺼번에 사라졌다 (${was.size}건 가운데). 네이버에서 정말 지운 것인지 사람이 본다`);
-  if (bodies > was.size * MAX_CHANGE_RATE * months) stop(`${k.name} ${bodies}건의 본문이 한꺼번에 바뀌었다 (${was.size}건 가운데). 수집기가 깨진 것은 아닌지 사람이 본다`);
+  if (k.changed > was.size * MAX_CHANGE_RATE * months) stop(`${k.name} ${k.changed}건의 본문이 한꺼번에 바뀌었다 (${was.size}건 가운데). 수집기가 깨진 것은 아닌지 사람이 본다`);
 }
-const counts = (k) => [k.added && `새로 ${k.added}`, k.changed && `고쳐짐 ${k.changed}`, k.removed && `사라짐 ${k.removed}`, k.expired && `1년이 지나 빠짐 ${k.expired}`].filter(Boolean).join(' · ');
-const moved = KINDS.filter((k) => k.added + k.changed + k.removed > 0);
+const counts = (k) => [k.added && `새로 ${k.added}`, k.changed && `고쳐짐 ${k.changed}`, k.dated && `날짜나 분류만 바뀜 ${k.dated}`, k.removed && `사라짐 ${k.removed}`, k.expired && `1년이 지나 빠짐 ${k.expired}`].filter(Boolean).join(' · ');
+const moved = KINDS.filter((k) => k.added + k.changed + k.dated + k.removed > 0);
 console.log(`\n${KINDS.map((k) => `${k.name} ${k.total}건${counts(k) ? ` — ${counts(k)}` : ''}`).join('\n')}`);
 
 /* ── 대조 ─────────────────────────────────────────────────────────────────── */
@@ -134,8 +135,16 @@ for (const f of ['SKILL.md', 'references/UPDATES.md']) {
   });
 }
 const orphans = [...parseRemoved(await text('references', 'REMOVED.md'))].filter(([, r]) => !r.note).map(([seq, r]) => `faq-${String(seq).padStart(4, '0')} 「${r.title}」`);
-const seen = JSON.parse((await readFile(REVIEWED, 'utf8').catch(() => '')) || '{}').notices ?? '';
-const fresh = [...after.notices].filter(([, d]) => stamp(d) > seen).sort(([, a], [, b]) => (stamp(a) < stamp(b) ? 1 : -1));
+
+// 마지막으로 모두 본 커밋과 견줘 새로 생겼거나 본문이 달라진 공지. 네이버는 수정일만 한꺼번에 바꾸기도 해서 날짜로 가르지 않는다
+const seen = JSON.parse(await readFile(REVIEWED, 'utf8')).commit;
+const known = new Set(git('ls-tree', '-r', '--name-only', seen, '--', 'references/notices').split('\n').map((f) => path.basename(f)));
+const edited = new Set(git('diff', '--name-only', seen, '--', 'references/notices').split('\n').map((f) => path.basename(f)));
+const old = (f) => parseDoc(git('show', `${seen}:references/notices/${f}`));
+const unseen = [...after.notices]
+  .map(([f, d]) => ({ f, d, note: !known.has(f) ? '' : edited.has(f) && old(f).body !== d.body ? ' — 고쳐짐' : null }))
+  .filter((x) => x.note !== null)
+  .sort((a, b) => (stamp(a.d) < stamp(b.d) ? 1 : -1));
 
 const list = (title, lines) => (lines.length ? [`### ${title} (${lines.length})`, '', ...lines.map((l) => `- ${l}`), ''] : []);
 const review = [
@@ -143,12 +152,12 @@ const review = [
   ...list('시행일이 지난 「예정」', late),
   ...list('기간이 끝났는데 남은 ⚠', ended),
   ...list('대신 볼 문서를 안 적은 사라진 도움말', orphans),
-  ...list('아직 안 본 공지', fresh.map(([f, d]) => `${stamp(d).slice(0, 10)} ${link(d)} \`${f.slice(0, -3)}\``)),
+  ...list('아직 안 본 공지', unseen.map(({ f, d, note }) => `${stamp(d).slice(0, 10)} ${link(d)} \`${f.slice(0, -3)}\`${note}`)),
 ];
 if (review.length) {
   const how = `날마다 도는 갱신이 적는 목록이에요. 모두 처리하면 저절로 닫혀요.
 
-- **공지**: 도움말이나 안내서와 다른 내용이면 \`references/UPDATES.md\` 에 넣어요. 다 봤으면 \`node tools/daily.mjs --reviewed\` 를 돌리고 \`tools/reviewed.json\` 을 커밋해요
+- **공지**: 도움말이나 안내서와 다른 내용이면 \`references/UPDATES.md\` 에 넣어요. 다 봤으면 \`git pull\` 뒤에 \`node tools/daily.mjs --reviewed\` 를 돌리고 \`tools/reviewed.json\` 을 올려요
 - **나머지**: 적힌 문장을 지금 원문에 맞게 고치고 \`node tools/check-skill.mjs\` 로 확인해요
 `;
   await writeFile(path.join(OUT, 'review.md'), `${[how, ...review].join('\n')}\n`);
@@ -164,8 +173,10 @@ function sinceVersion() {
     const rows = at(k);
     const of = (s) => rows.filter(([x]) => x === s).map(([, f]) => f);
     const lost = of('D');
-    const expired = lost.filter((f) => k.dir === 'notices' && parseDoc(git('show', `${rev}:${f}`)).fm.registered < oldest).length;
-    return { ...k, added: of('A').length, changed: of('M').length, removed: lost.length - expired, expired, news: of('A').map((f) => path.basename(f)) };
+    const then = (f) => parseDoc(git('show', `${rev}:${f}`));
+    const expired = lost.filter((f) => k.dir === 'notices' && then(f).fm.registered < oldest).length;
+    const changed = of('M').filter((f) => then(f).body !== after[k.dir].get(path.basename(f)).body).length;
+    return { ...k, added: of('A').length, changed, dated: 0, removed: lost.length - expired, expired, news: of('A').map((f) => path.basename(f)) };
   });
 }
 
