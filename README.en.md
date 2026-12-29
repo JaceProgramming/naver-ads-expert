@@ -47,7 +47,7 @@ I have asked it real questions in Claude Code and Codex. In Gemini CLI I only ch
 - **9 setup guides**: getting started, Powerlink, Shopping Search, Place, Power Contents, Brand Search, ADVoost Shopping, Smart Store ads, Display
 - **1,188 help articles**: how each screen works, bidding, billing, delivery problems
 - **569 ad registration standards**: which businesses can advertise, copy rules, image specs
-- **310 notices** from the past year, **111 tips**, and **38 articles of terms and operating policy**
+- **311 notices** from the past year, **110 tips**, and **38 articles of terms and operating policy**
 
 Every morning (Korean time) a workflow fetches only the pages Naver has changed, and the [history](https://github.com/JaceProgramming/naver-ads-expert/commits/main/references) shows what moved. Installed copies get a new version up to once a week.
 

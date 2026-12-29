@@ -4,9 +4,9 @@ category: "디스플레이 광고"
 notice_id: 33601
 source: "https://ads.naver.com/notice/33601"
 registered: "2026-08-18"
-updated: "2026-08-21"
-modified_at: "2026-08-21T17:19:35"
-read_count: 3775
+updated: "2026-12-28"
+modified_at: "2026-12-28T15:57:29"
+read_count: 4671
 ---
 # ‘카탈로그 판매’ 캠페인 소재 신규 UI 추가 안내
 
@@ -30,7 +30,7 @@ read_count: 3775
 
 ■ 노출 시점
 
-\- 2026.08.31(월)
+\- 2026년 8월 31일(월)
 
 ■ 노출 영역 안내
 
