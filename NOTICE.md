@@ -11,14 +11,14 @@
 | `references/adguide/` | 광고 등록 기준 569건 | <https://ads.naver.com/adguide> |
 | `references/adguide/` | 이용약관과 운영정책 — 약관 · 운영정책 38개 조를 조마다 파일 하나로 나눈 것 | <https://ads.naver.com/adguide/terms> · <https://ads.naver.com/adguide/policy> |
 | `references/tips/` | 광고 소식 & 팁 110건 | <https://ads.naver.com/sub/insight/adtips> |
-| `references/notices/` | 공지 311건 — 2025-12-29 이후 등록분과 고정 공지 | <https://ads.naver.com/notice> |
+| `references/notices/` | 공지 312건 — 2025-12-30 이후 등록분과 고정 공지 | <https://ads.naver.com/notice> |
 
 - 이 저장소는 네이버(주)와 아무런 관련이 없으며, 공식 제공물이나 승인을 받은 배포물이 아닙니다.
 - 문서 본문을 고치거나 요약하지 않았습니다. HTML 을 Markdown 으로 바꾸기만 했습니다.
 - 파일마다 front matter 에 원문 주소(`source`)와 네이버가 밝힌 날짜(`updated` 또는 `registered`)를 남겼습니다.
 - 이미지는 내려받지 않고 네이버 서버의 주소를 그대로 참조합니다. 이미지 파일은 이 저장소에 없습니다.
 - 도움말 가운데 제목에 `[AI작성]` 문서가 365건 있습니다. 네이버가 AI 로 써서 올린 도움말이고, 이 표기도 네이버 원문 그대로입니다.
-- 2026-12-29 수집본입니다. 그 뒤에 원문이 바뀌었을 수 있으니 **정확한 최신 내용은 `source` 의 원문에서 확인하십시오.**
+- 2026-12-30 수집본입니다. 그 뒤에 원문이 바뀌었을 수 있으니 **정확한 최신 내용은 `source` 의 원문에서 확인하십시오.**
 
 원문을 함께 두는 까닭은 AI 가 기억이나 요약본이 아니라 정확한 근거를 읽고 답하게 하려는 것입니다.
 네이버 광고는 상품마다 규칙이 다르고 화면이 자주 바뀝니다. 요약본을 쓰면 그 과정에서 금액 · 기간 · 정책이 왜곡됩니다.
@@ -52,14 +52,14 @@ NAVER, 네이버, 네이버애즈, N Ads, 네이버 광고주센터, 파워링�
 # Copyright notice (English)
 
 The folders `references/faq/`, `references/adguide/`, `references/tips/` and `references/notices/` are Markdown conversions of public NAVER Ads (N Ads, formerly NAVER Advertiser Center) pages:
-1,188 help articles, 569 ad registration standards, 38 articles of terms and operating policy, 110 tips and 311 notices.
+1,188 help articles, 569 ad registration standards, 38 articles of terms and operating policy, 110 tips and 312 notices.
 
 - **They are not covered by the MIT license. Copyright belongs to NAVER Corporation.**
 - This repository is not affiliated with, endorsed by, or approved by NAVER Corporation.
 - Document bodies are unmodified; only the format was converted from HTML to Markdown. Terms and policy are split into one file per article.
 - Each file keeps the original URL (`source`) and NAVER's stated dates. Images are not redistributed; documents link to NAVER's servers.
 - 365 help articles carry an `[AI작성]` ("written by AI") prefix. The label is NAVER's own.
-- Collected on 2026-12-29. Always check the `source` URL for the current text.
+- Collected on 2026-12-30. Always check the `source` URL for the current text.
 
 **If NAVER Corporation asks for removal, all of these originals will be deleted immediately** and replaced with a flow in which users download them with the collectors in `tools/`.
 The upload packs built by `tools/build-packs.mjs` contain the same originals and carry the same notice.

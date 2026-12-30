@@ -5,14 +5,14 @@
     "url": "https://github.com/JaceProgramming"
   },
   "metadata": {
-    "description": "네이버애즈(구 네이버 광고주센터) 공식 문서 원문 2,216건으로 답하는 네이버 광고 스킬",
+    "description": "네이버애즈(구 네이버 광고주센터) 공식 문서 원문 2,217건으로 답하는 네이버 광고 스킬",
     "version": "1.3.0"
   },
   "plugins": [
     {
       "name": "naver-ads-expert",
       "source": "./",
-      "description": "네이버애즈(구 네이버 광고주센터 · ads.naver.com) 전문가. 파워링크 · 쇼핑검색 · 플레이스 · 브랜드검색 · ADVoost · 스마트스토어 광고를 처음부터 세팅하고, 입찰가 · 과금 · 미노출 · 검토 반려 · 비즈머니를 풀어 준다. 네이버 공식 문서 원문 2,216건에서 찾아 메뉴 경로 · 출처 · 수정일을 밝혀 답한다. Naver Ads expert for Korean search and display advertising — step-by-step setup and troubleshooting, answered from 2,216 official documents.",
+      "description": "네이버애즈(구 네이버 광고주센터 · ads.naver.com) 전문가. 파워링크 · 쇼핑검색 · 플레이스 · 브랜드검색 · ADVoost · 스마트스토어 광고를 처음부터 세팅하고, 입찰가 · 과금 · 미노출 · 검토 반려 · 비즈머니를 풀어 준다. 네이버 공식 문서 원문 2,217건에서 찾아 메뉴 경로 · 출처 · 수정일을 밝혀 답한다. Naver Ads expert for Korean search and display advertising — step-by-step setup and troubleshooting, answered from 2,217 official documents.",
       "version": "1.3.0",
       "author": {
         "name": "JaceProgramming"
