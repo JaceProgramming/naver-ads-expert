@@ -3,7 +3,7 @@
 # 네이버애즈 전문가
 
 **네이버애즈(구 네이버 광고) 세팅을 처음부터 끝까지 같이 해 주는 AI 스킬이에요.**
-네이버 공식 문서 2,217건을 통째로 담았어요. 어디서 무엇을 누르는지 실제 버튼 이름으로 알려 주고, 답마다 출처와 수정일을 붙여요.
+네이버 공식 문서 2,216건을 통째로 담았어요. 어디서 무엇을 누르는지 실제 버튼 이름으로 알려 주고, 답마다 출처와 수정일을 붙여요.
 
 [![버전](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FJaceProgramming%2Fnaver-ads-expert%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=%EB%B2%84%EC%A0%84&color=1d4ed8)](CHANGELOG.md)
 [![원문 수집일](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FJaceProgramming%2Fnaver-ads-expert%2Fmain%2Freferences%2FCOLLECTED.json&query=%24.faq&label=%EC%9B%90%EB%AC%B8%20%EC%88%98%EC%A7%91%EC%9D%BC&color=1d4ed8)](CONTRIBUTING.md)
@@ -78,7 +78,7 @@ npx skills add JaceProgramming/naver-ads-expert -g
 | **세팅 안내서 9개** | 파워링크 · 쇼핑검색 · 플레이스 · 파워컨텐츠 · 브랜드검색 · ADVoost 쇼핑 · 스마트스토어 광고 · 디스플레이를 처음 만들 때 |
 | **도움말 1,188건** | 화면 사용법 · 입찰가 · 과금 · 미노출 진단 |
 | **등록 기준 569건** | 내 업종도 광고할 수 있는지, 문구와 이미지 규격, 반려 사유 |
-| **공지 312건** | 최근 1년 동안 새로 생기거나 끝난 것 |
+| **공지 311건** | 최근 1년 동안 새로 생기거나 끝난 것 |
 | **팁 110건** | 네이버가 쓴 운영 요령 |
 | **약관 · 운영정책 38개 조** | 환불 · 이용제한 · 책임 |
 
