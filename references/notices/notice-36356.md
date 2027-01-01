@@ -4,9 +4,9 @@ category: "(미분류)"
 notice_id: 36356
 source: "https://ads.naver.com/notice/36356"
 registered: "2026-12-29"
-updated: "2026-12-29"
-modified_at: "2026-12-29T17:00:00"
-read_count: 1115
+updated: "2026-12-31"
+modified_at: "2026-12-31T13:51:07"
+read_count: 2705
 ---
 # ‘카탈로그 판매’ 캠페인 PC UI 변경 안내
 
@@ -40,6 +40,6 @@ read_count: 1115
 
 ![](https://common-notice-phinf.pstatic.net//MjAyNjEyMjhfMjc3/MDAxNzk4NDM5NTI5NzQz.X3aWFpKWmb0iCu4eAQsXDoHCNsLrcUZ9ErXYMMeRACog.ngMsKt9vWFaf3pE2NSJZ4BYo2fzEGPx63j8pYGxLUmEg.PNG/%EC%8B%A0%EA%B7%9CUI.png?type=w1000)
 
-기타 궁금하신 사항은 [애즈 어시스턴트](https://ads.naver.com/home?chatOpen=true&needLogin=true)를 이용해 주시기 바랍니다.
+기타 궁금하신 사항은 AI 챗봇인 [애즈 어시스턴트](https://ads.naver.com/home?chatOpen=true&needLogin=true)를 이용해 주시기 바랍니다.
 
 감사합니다.
